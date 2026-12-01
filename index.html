@@ -12,41 +12,42 @@
 
     <style>
         /* =========================================================
-           AESTHETIC PUZZLE BOARD DESIGN SYSTEM
-           Palet: Soft Slate, Pastel Mint, Terracotta Coral, Warm Sand
+           SOFT EYE-COMFORT PUZZLE BOARD DESIGN SYSTEM
+           Palet Low-Glare: Muted Slate Mist, Sage Mint, Soft Periwinkle, Warm Clay
            ========================================================= */
         :root {
-            --bg-board: #eef2f6;
-            --bg-grid: rgba(148, 163, 184, 0.16);
-            --tile-surface: #ffffff;
-            --tile-sub: #f8fafc;
-            --tile-border: #dbe4ee;
-            --tile-shadow: #cbd5e1;
+            --bg-board: #e6ebf0;
+            --bg-grid: rgba(100, 116, 139, 0.08);
+            --tile-surface: #f7f8fa;
+            --tile-sub: #eff2f6;
+            --tile-input: #fcfcfd;
+            --tile-border: #d5dde6;
+            --tile-shadow: #c2ccd7;
 
-            --ink-primary: #1e293b;
-            --ink-secondary: #64748b;
-            --ink-muted: #94a3b8;
+            --ink-primary: #273244;
+            --ink-secondary: #5c6b80;
+            --ink-muted: #8896aa;
 
-            /* Blok Warna Puzzle */
-            --block-indigo: #5b6cf9;
-            --block-indigo-dark: #4353d8;
-            --block-indigo-soft: #eef0ff;
+            /* Blok Warna Puzzle Soft (Low-Glare) */
+            --block-indigo: #5b6ad0;
+            --block-indigo-dark: #4654b3;
+            --block-indigo-soft: #e6e9fa;
 
-            --block-mint: #14b8a6;
-            --block-mint-dark: #0d9488;
-            --block-mint-soft: #e6fbf8;
+            --block-mint: #259e8e;
+            --block-mint-dark: #1c7e71;
+            --block-mint-soft: #e2f3f0;
 
-            --block-amber: #f59e0b;
-            --block-amber-dark: #d97706;
-            --block-amber-soft: #fef6e6;
+            --block-amber: #d48c2a;
+            --block-amber-dark: #b3721b;
+            --block-amber-soft: #faefd9;
 
-            --block-coral: #f43f5e;
-            --block-coral-dark: #e11d48;
-            --block-coral-soft: #ffeef1;
+            --block-coral: #cf566a;
+            --block-coral-dark: #b04153;
+            --block-coral-soft: #fae6ea;
 
-            --block-sky: #0ea5e9;
-            --block-sky-dark: #0284c7;
-            --block-sky-soft: #e6f6fe;
+            --block-sky: #2d8ec4;
+            --block-sky-dark: #2172a1;
+            --block-sky-soft: #e1f0f8;
 
             --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
             --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -71,11 +72,11 @@
             color: var(--ink-primary);
             background-color: var(--bg-board);
             background-image: 
-                radial-gradient(circle at 15% 15%, rgba(91, 108, 249, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 85% 85%, rgba(20, 184, 166, 0.09) 0%, transparent 45%),
-                linear-gradient(var(--bg-grid) 1.5px, transparent 1.5px),
-                linear-gradient(90deg, var(--bg-grid) 1.5px, transparent 1.5px),
-                linear-gradient(135deg, rgba(238, 242, 246, 0.90), rgba(226, 232, 240, 0.92)),
+                radial-gradient(circle at 15% 15%, rgba(91, 106, 208, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(37, 158, 142, 0.06) 0%, transparent 45%),
+                linear-gradient(var(--bg-grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px),
+                linear-gradient(135deg, rgba(230, 235, 240, 0.93), rgba(218, 225, 232, 0.95)),
                 url('Background-Desktop.jpg');
             background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px, cover, cover;
             background-position: center;
@@ -103,7 +104,7 @@
         .control-btn {
             background: var(--tile-surface);
             border: 2px solid var(--tile-border);
-            box-shadow: 0 4px 0 var(--tile-shadow), 0 8px 20px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 4px 0 var(--tile-shadow), 0 8px 20px rgba(39, 50, 68, 0.08);
             padding: 10px 16px;
             border-radius: 16px;
             display: flex;
@@ -119,7 +120,7 @@
 
         .control-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 0 var(--tile-shadow), 0 12px 24px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 6px 0 var(--tile-shadow), 0 12px 24px rgba(39, 50, 68, 0.12);
         }
 
         .control-btn:active { 
@@ -130,12 +131,12 @@
         /* Main Puzzle Board Container */
         .container { 
             width: 100%; 
-            max-width: 730px; 
+            max-width: 740px; 
             background: var(--tile-surface);
-            border: 2.5px solid var(--tile-border);
+            border: 2px solid var(--tile-border);
             padding: 36px 32px; 
             border-radius: 28px; 
-            box-shadow: 0 8px 0 var(--tile-shadow), 0 24px 48px -12px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 7px 0 var(--tile-shadow), 0 22px 44px -14px rgba(39, 50, 68, 0.12);
             margin: auto;
             display: block;
             position: relative;
@@ -152,8 +153,7 @@
             height: 10px;
             border-radius: 3px;
             background: var(--block-indigo-soft);
-            border: 2px solid #c7d2fe;
-            transition: transform 0.3s var(--ease-spring);
+            border: 1.5px solid #c3c9f2;
         }
         .container::after {
             content: "";
@@ -164,8 +164,7 @@
             height: 10px;
             border-radius: 3px;
             background: var(--block-mint-soft);
-            border: 2px solid #99f6e4;
-            transition: transform 0.3s var(--ease-spring);
+            border: 1.5px solid #bce4de;
         }
 
         @keyframes tileDrop {
@@ -179,8 +178,8 @@
             gap: 6px;
             background: var(--block-indigo-soft);
             color: var(--block-indigo-dark);
-            border: 2px solid #c7d2fe;
-            box-shadow: 0 3px 0 #c7d2fe;
+            border: 1.5px solid #c3c9f2;
+            box-shadow: 0 3px 0 #c3c9f2;
             font-family: 'Nunito', sans-serif;
             font-size: 11px;
             font-weight: 900;
@@ -215,12 +214,12 @@
         .tab-navigation {
             display: flex;
             gap: 8px;
-            background: #f1f5f9;
+            background: var(--tile-sub);
             padding: 6px;
             border-radius: 18px;
             margin-bottom: 26px;
             border: 2px solid var(--tile-border);
-            box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.04);
+            box-shadow: inset 0 2px 4px rgba(39, 50, 68, 0.04);
         }
 
         .tab-btn {
@@ -243,15 +242,15 @@
 
         .tab-btn:hover:not(.active) {
             color: var(--ink-primary);
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(252, 252, 253, 0.75);
             transform: translateY(-1px);
         }
 
         .tab-btn.active {
-            background: var(--tile-surface);
+            background: var(--tile-input);
             color: var(--block-indigo);
-            border-color: #c7d2fe;
-            box-shadow: 0 4px 0 #c7d2fe, 0 6px 14px rgba(91, 108, 249, 0.12);
+            border-color: #c3c9f2;
+            box-shadow: 0 4px 0 #c3c9f2, 0 6px 14px rgba(91, 106, 208, 0.1);
             transform: translateY(-1px);
         }
 
@@ -291,26 +290,26 @@
             padding: 12px 15px; 
             border-radius: 14px; 
             border: 2px solid var(--tile-border); 
-            background: #ffffff; 
+            background: var(--tile-input); 
             font-size: 14px; 
             color: var(--ink-primary);
             font-weight: 600;
-            box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.03);
+            box-shadow: inset 0 2px 4px rgba(39, 50, 68, 0.03);
             transition: border-color 0.2s ease, box-shadow 0.2s var(--ease-smooth), transform 0.18s var(--ease-spring), background-color 0.2s ease;
         }
 
         input:focus, textarea:focus, select:focus { 
             background: #ffffff; 
             border-color: var(--block-indigo); 
-            box-shadow: 0 0 0 4px rgba(91, 108, 249, 0.14), 0 3px 0 #c7d2fe; 
+            box-shadow: 0 0 0 3px rgba(91, 106, 208, 0.14), 0 3px 0 #c3c9f2; 
             outline: none; 
             transform: translateY(-1px);
         }
 
         input[readonly] { 
-            background: #f1f5f9; 
+            background: var(--tile-sub); 
             color: var(--ink-secondary); 
-            border-color: #e2e8f0; 
+            border-color: var(--tile-border); 
             box-shadow: none;
             cursor: not-allowed; 
             transform: none !important; 
@@ -322,7 +321,7 @@
             padding: 22px;
             border-radius: 22px;
             border: 2px solid var(--tile-border);
-            box-shadow: 0 5px 0 #e2e8f0;
+            box-shadow: 0 5px 0 var(--tile-shadow);
             margin-bottom: 24px;
             position: relative;
             transition: border-color 0.25s ease, box-shadow 0.25s var(--ease-smooth), background-color 0.25s ease;
@@ -330,7 +329,7 @@
 
         .puzzle-sub-panel.editing-pulse {
             border-color: var(--block-amber);
-            background: #fffdf7;
+            background: #fcf9f2;
             animation: panelPulse 0.55s var(--ease-spring);
         }
 
@@ -351,9 +350,9 @@
             flex: 1;
             padding: 12px 14px;
             border-radius: 14px;
-            border: 2px dashed #cbd5e1;
-            background: #ffffff;
-            box-shadow: 0 3px 0 #e2e8f0;
+            border: 2px dashed #b9c5d2;
+            background: var(--tile-input);
+            box-shadow: 0 3px 0 var(--tile-shadow);
             cursor: pointer;
             text-align: center;
             font-family: 'Nunito', sans-serif;
@@ -374,12 +373,12 @@
             background: var(--block-indigo-soft);
             color: var(--block-indigo-dark);
             transform: translateY(-2px);
-            box-shadow: 0 5px 0 #c7d2fe;
+            box-shadow: 0 5px 0 #c3c9f2;
         }
 
         .btn-upload-option:active { 
             transform: translateY(2px) scale(0.98); 
-            box-shadow: 0 1px 0 #e2e8f0;
+            box-shadow: 0 1px 0 var(--tile-shadow);
         }
 
         .image-preview-container {
@@ -396,10 +395,10 @@
             height: 76px;
             border-radius: 16px;
             overflow: visible;
-            border: 2.5px solid var(--tile-border);
+            border: 2px solid var(--tile-border);
             box-shadow: 0 4px 0 var(--tile-shadow);
             animation: popTile 0.32s var(--ease-spring) both;
-            background: #fff;
+            background: var(--tile-input);
             transition: transform 0.18s var(--ease-spring), box-shadow 0.18s var(--ease-smooth);
         }
 
@@ -426,7 +425,7 @@
             right: -7px;
             background: var(--block-coral);
             color: #ffffff;
-            border: 2px solid #ffffff;
+            border: 2px solid var(--tile-surface);
             border-radius: 10px;
             width: 24px;
             height: 24px;
@@ -449,7 +448,7 @@
             width: 100%; 
             padding: 14px 18px; 
             background: var(--block-indigo); 
-            color: #fff; 
+            color: #f8fafc; 
             border: 2px solid var(--block-indigo-dark); 
             border-radius: 16px; 
             font-family: 'Nunito', sans-serif;
@@ -458,7 +457,7 @@
             letter-spacing: 0.2px;
             cursor: pointer; 
             transition: transform 0.16s var(--ease-spring), box-shadow 0.16s var(--ease-smooth), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease; 
-            box-shadow: 0 5px 0 var(--block-indigo-dark), 0 10px 20px rgba(91, 108, 249, 0.22);
+            box-shadow: 0 5px 0 var(--block-indigo-dark), 0 10px 20px rgba(91, 106, 208, 0.18);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -467,28 +466,28 @@
 
         .btn:hover:not(:disabled) { 
             transform: translateY(-2px); 
-            box-shadow: 0 7px 0 var(--block-indigo-dark), 0 14px 24px rgba(91, 108, 249, 0.28); 
+            box-shadow: 0 7px 0 var(--block-indigo-dark), 0 14px 24px rgba(91, 106, 208, 0.24); 
         }
         .btn:active:not(:disabled) { 
             transform: translateY(4px) scale(0.99); 
             box-shadow: 0 1px 0 var(--block-indigo-dark); 
         }
         .btn:disabled { 
-            background: #cbd5e1; 
-            border-color: #94a3b8;
-            color: #64748b;
+            background: #c8d1dc; 
+            border-color: #9aa6b6;
+            color: #566477;
             cursor: not-allowed; 
-            box-shadow: 0 4px 0 #94a3b8; 
+            box-shadow: 0 4px 0 #9aa6b6; 
             transform: none; 
         }
 
         .btn-mint {
             background: var(--block-mint);
             border-color: var(--block-mint-dark);
-            box-shadow: 0 5px 0 var(--block-mint-dark), 0 10px 20px rgba(20, 184, 166, 0.22);
+            box-shadow: 0 5px 0 var(--block-mint-dark), 0 10px 20px rgba(37, 158, 142, 0.18);
         }
         .btn-mint:hover:not(:disabled) {
-            box-shadow: 0 7px 0 var(--block-mint-dark), 0 14px 24px rgba(20, 184, 166, 0.28);
+            box-shadow: 0 7px 0 var(--block-mint-dark), 0 14px 24px rgba(37, 158, 142, 0.24);
         }
         .btn-mint:active:not(:disabled) {
             box-shadow: 0 1px 0 var(--block-mint-dark);
@@ -497,10 +496,10 @@
         .btn-amber {
             background: var(--block-amber);
             border-color: var(--block-amber-dark);
-            box-shadow: 0 5px 0 var(--block-amber-dark), 0 10px 20px rgba(245, 158, 11, 0.22);
+            box-shadow: 0 5px 0 var(--block-amber-dark), 0 10px 20px rgba(212, 140, 42, 0.18);
         }
         .btn-amber:hover:not(:disabled) {
-            box-shadow: 0 7px 0 var(--block-amber-dark), 0 14px 24px rgba(245, 158, 11, 0.28);
+            box-shadow: 0 7px 0 var(--block-amber-dark), 0 14px 24px rgba(212, 140, 42, 0.24);
         }
         .btn-amber:active:not(:disabled) {
             box-shadow: 0 1px 0 var(--block-amber-dark);
@@ -508,21 +507,21 @@
 
         .btn-neutral {
             background: #64748b;
-            border-color: #475569;
-            box-shadow: 0 5px 0 #475569;
+            border-color: #4b596e;
+            box-shadow: 0 5px 0 #4b596e;
         }
         .btn-neutral:hover:not(:disabled) {
-            box-shadow: 0 7px 0 #475569;
+            box-shadow: 0 7px 0 #4b596e;
         }
         .btn-neutral:active:not(:disabled) {
-            box-shadow: 0 1px 0 #475569;
+            box-shadow: 0 1px 0 #4b596e;
         }
 
         /* Autocomplete Suggestions */
         .suggestions-box { 
             position: absolute; 
             width: 100%; 
-            background: #ffffff; 
+            background: var(--tile-input); 
             border: 2px solid var(--tile-border); 
             border-top: none;
             max-height: 230px; 
@@ -530,7 +529,7 @@
             display: none; 
             z-index: 999; 
             border-radius: 0 0 16px 16px; 
-            box-shadow: 0 6px 0 var(--tile-shadow), 0 14px 28px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 6px 0 var(--tile-shadow), 0 14px 28px rgba(39, 50, 68, 0.12);
             animation: dropdownReveal 0.2s var(--ease-smooth) both;
         }
 
@@ -542,7 +541,7 @@
         .suggestion-item { 
             padding: 12px 16px; 
             cursor: pointer; 
-            border-bottom: 1.5px solid #f1f5f9; 
+            border-bottom: 1.5px solid var(--tile-sub); 
             text-align: left; 
             transition: background-color 0.15s ease, padding-left 0.18s var(--ease-spring); 
         }
@@ -554,7 +553,7 @@
         #pageLoader {
             position: fixed; 
             top: 0; left: 0; width: 100%; height: 100%; 
-            background: rgba(238, 242, 246, 0.94); 
+            background: rgba(230, 235, 240, 0.94); 
             backdrop-filter: blur(10px);
             z-index: 9999; 
             display: flex; justify-content: center; align-items: center; flex-direction: column;
@@ -591,7 +590,7 @@
         }
 
         .spinner {
-            border: 3px solid rgba(255, 255, 255, 0.25); 
+            border: 3px solid rgba(255, 255, 255, 0.28); 
             border-top: 3px solid #ffffff; 
             border-radius: 50%; 
             width: 18px; height: 18px; 
@@ -608,20 +607,28 @@
             margin-top: 8px; 
             border-radius: 18px; 
             border: 2px solid var(--tile-border); 
-            box-shadow: 0 4px 0 #e2e8f0;
-            background: #fff; 
+            box-shadow: 0 4px 0 var(--tile-shadow);
+            background: var(--tile-input); 
         }
+        .table-responsive::-webkit-scrollbar { width: 7px; height: 7px; }
+        .table-responsive::-webkit-scrollbar-track { background: var(--tile-sub); border-radius: 10px; }
+        .table-responsive::-webkit-scrollbar-thumb { background: #b9c5d2; border-radius: 10px; }
+        .table-responsive::-webkit-scrollbar-thumb:hover { background: #9aa8b8; }
+
         table { width: 100%; border-collapse: collapse; font-size: 13px; }
-        th, td { padding: 12px 14px; text-align: left; border-bottom: 1.5px solid #f1f5f9; vertical-align: middle; }
+        th, td { padding: 12px 13px; text-align: left; border-bottom: 1.5px solid var(--tile-sub); vertical-align: middle; }
         th { 
-            background: #f8fafc; 
+            background: var(--tile-sub); 
             color: var(--ink-secondary); 
             font-family: 'Nunito', sans-serif;
             font-weight: 900; 
-            font-size: 11.5px; 
+            font-size: 11px; 
             text-transform: uppercase; 
             letter-spacing: 0.5px; 
             border-bottom: 2px solid var(--tile-border); 
+            position: sticky;
+            top: 0;
+            z-index: 2;
         }
         tr { 
             transition: background-color 0.18s ease, transform 0.18s var(--ease-smooth); 
@@ -629,7 +636,20 @@
         tr.row-animate {
             animation: rowSnapIn 0.32s var(--ease-smooth) both;
         }
-        tr:hover { background: #f8fafc; }
+        tr:hover { background: var(--tile-sub); }
+
+        .nowrap-col { white-space: nowrap; }
+        .lampiran-links { display: flex; flex-wrap: wrap; gap: 4px 6px; line-height: 1.35; }
+        .lampiran-links a {
+            display: inline-block;
+            padding: 1px 5px;
+            border-radius: 6px;
+            transition: background-color 0.15s ease, transform 0.15s var(--ease-spring);
+        }
+        .lampiran-links a:hover {
+            background: rgba(91, 106, 208, 0.1);
+            transform: translateY(-1px);
+        }
 
         @keyframes rowSnapIn {
             from { opacity: 0; transform: translateX(-8px); background-color: var(--block-indigo-soft); }
@@ -637,13 +657,13 @@
         }
 
         .code-badge { 
-            background: #f1f5f9; 
+            background: var(--tile-sub); 
             padding: 4px 9px; 
             border-radius: 8px; 
             font-size: 11px; 
             color: var(--ink-primary); 
             font-weight: 800; 
-            border: 1.5px solid #cbd5e1; 
+            border: 1.5px solid var(--tile-border); 
             display: inline-block; 
             transition: transform 0.15s var(--ease-spring);
         }
@@ -656,10 +676,11 @@
             text-transform: uppercase; 
             display: inline-block; 
             letter-spacing: 0.4px; 
+            white-space: nowrap;
             transition: transform 0.15s var(--ease-spring);
         }
-        .urgency-normal { background: var(--block-sky-soft); color: var(--block-sky-dark); border: 1.5px solid #bae6fd; }
-        .urgency-urgent { background: var(--block-coral-soft); color: var(--block-coral-dark); border: 1.5px solid #fecdd3; }
+        .urgency-normal { background: var(--block-sky-soft); color: var(--block-sky-dark); border: 1.5px solid #bdddf0; }
+        .urgency-urgent { background: var(--block-coral-soft); color: var(--block-coral-dark); border: 1.5px solid #f2c4cd; }
 
         .action-btns { display: flex; gap: 7px; justify-content: center; }
         .btn-action { 
@@ -681,7 +702,7 @@
         .custom-modal-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 23, 42, 0.45);
+            background: rgba(39, 50, 68, 0.38);
             backdrop-filter: blur(6px);
             z-index: 10000;
             display: none;
@@ -692,14 +713,14 @@
         }
 
         .custom-modal {
-            background: #ffffff;
-            border: 2.5px solid var(--tile-border);
+            background: var(--tile-surface);
+            border: 2px solid var(--tile-border);
             width: 90%;
             max-width: 400px;
             padding: 28px 24px;
             border-radius: 26px;
             text-align: center;
-            box-shadow: 0 8px 0 var(--tile-shadow), 0 24px 48px rgba(15, 23, 42, 0.22);
+            box-shadow: 0 8px 0 var(--tile-shadow), 0 24px 48px rgba(39, 50, 68, 0.2);
             transform: scale(0.88) translateY(14px);
             transition: transform 0.32s var(--ease-spring);
         }
@@ -720,9 +741,9 @@
             to { transform: scale(1) rotate(0deg); opacity: 1; }
         }
 
-        .modal-icon.success { background: var(--block-mint-soft); color: var(--block-mint-dark); border: 2px solid #99f6e4; box-shadow: 0 4px 0 #99f6e4; }
-        .modal-icon.error { background: var(--block-coral-soft); color: var(--block-coral-dark); border: 2px solid #fecdd3; box-shadow: 0 4px 0 #fecdd3; }
-        .modal-icon.warning { background: var(--block-amber-soft); color: var(--block-amber-dark); border: 2px solid #fde68a; box-shadow: 0 4px 0 #fde68a; }
+        .modal-icon.success { background: var(--block-mint-soft); color: var(--block-mint-dark); border: 1.5px solid #bce4de; box-shadow: 0 4px 0 #bce4de; }
+        .modal-icon.error { background: var(--block-coral-soft); color: var(--block-coral-dark); border: 1.5px solid #f2c4cd; box-shadow: 0 4px 0 #f2c4cd; }
+        .modal-icon.warning { background: var(--block-amber-soft); color: var(--block-amber-dark); border: 1.5px solid #f2dbb0; box-shadow: 0 4px 0 #f2dbb0; }
         
         .modal-title { font-family: 'Nunito', sans-serif; font-size: 19px; font-weight: 900; color: var(--ink-primary); margin-bottom: 8px; }
         .modal-message { font-size: 13.5px; color: var(--ink-secondary); margin-bottom: 24px; line-height: 1.55; font-weight: 500; }
@@ -758,9 +779,9 @@
         /* Draft Status Tile */
         .draft-status {
             position: fixed; top: 14px; right: 14px; z-index: 10000;
-            padding: 9px 14px; border-radius: 14px; background: #ffffff;
+            padding: 9px 14px; border-radius: 14px; background: var(--tile-surface);
             color: var(--ink-primary); border: 2px solid var(--tile-border);
-            box-shadow: 0 4px 0 var(--tile-shadow), 0 8px 18px rgba(15, 23, 42, 0.08); 
+            box-shadow: 0 4px 0 var(--tile-shadow), 0 8px 18px rgba(39, 50, 68, 0.08); 
             font-family: 'Nunito', sans-serif;
             font-size: 12px; font-weight: 800;
             display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 28px);
@@ -771,11 +792,11 @@
             width: 9px; height: 9px; border-radius: 3px; background: #94a3b8; flex-shrink: 0; 
             transition: background-color 0.25s ease, transform 0.25s var(--ease-spring);
         }
-        .draft-status.saved { border-color: #99f6e4; }
+        .draft-status.saved { border-color: #bce4de; }
         .draft-status.saved .dot { background: var(--block-mint); transform: scale(1.1); }
-        .draft-status.saving { border-color: #fde68a; }
+        .draft-status.saving { border-color: #f2dbb0; }
         .draft-status.saving .dot { background: var(--block-amber); animation: dotPulse 0.8s ease-in-out infinite alternate; }
-        .draft-status.error { border-color: #fecdd3; }
+        .draft-status.error { border-color: #f2c4cd; }
         .draft-status.error .dot { background: var(--block-coral); }
 
         @keyframes dotPulse {
@@ -797,8 +818,8 @@
             .top-controls { right: 12px; bottom: 12px; gap: 8px; }
             .control-btn { padding: 9px 12px; font-size: 12px; }
             .draft-status { max-width: calc(100vw - 20px); font-size: 11px; top: 10px; right: 10px; }
-            #barangTable { min-width: 590px; }
-            #historyTable { min-width: 680px; }
+            #barangTable { min-width: 600px; }
+            #historyTable { min-width: 710px; }
             .upload-options-group { flex-direction: column; }
             .form-row { flex-direction: column; gap: 0; }
         }
@@ -840,7 +861,7 @@
             <div id="modalMessage" class="modal-message">Pesan notifikasi di sini.</div>
             
             <div id="modalActions" style="display: flex; gap: 10px; justify-content: center;">
-                <button id="modalCancelBtn" class="modal-btn" style="background: #94a3b8; box-shadow: 0 4px 0 #64748b; color: white; display: none;">Batal</button>
+                <button id="modalCancelBtn" class="modal-btn" style="background: #8896aa; box-shadow: 0 4px 0 #68768a; color: white; display: none;">Batal</button>
                 <button id="modalCloseBtn" class="modal-btn" style="background: var(--block-indigo); box-shadow: 0 4px 0 var(--block-indigo-dark); color: white;">Oke</button>
             </div>
         </div>
@@ -952,7 +973,7 @@
                     <div class="form-group">
                         <label>📸 Foto Barang (Wajib EXACT 3 Foto Berbeda)<span class="required-asterisk">*</span></label>
                         <div class="upload-options-group">
-                            <div class="btn-upload-option" style="border-color: var(--block-indigo); color: var(--block-indigo-dark); background: var(--block-indigo-soft); box-shadow: 0 3px 0 #c7d2fe;">
+                            <div class="btn-upload-option" style="border-color: var(--block-indigo); color: var(--block-indigo-dark); background: var(--block-indigo-soft); box-shadow: 0 3px 0 #c3c9f2;">
                                 📷 Ambil Foto Kamera
                                 <input type="file" id="fotoBarangCam" accept="image/*" capture="environment" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
                             </div>
@@ -968,7 +989,7 @@
                     <div class="form-group">
                         <label>📍 Foto Area Pemasangan (1 - 5 Foto, Boleh Sama Antarbarang)<span class="required-asterisk">*</span></label>
                         <div class="upload-options-group">
-                            <div class="btn-upload-option" style="border-color: var(--block-mint); color: var(--block-mint-dark); background: var(--block-mint-soft); box-shadow: 0 3px 0 #99f6e4;">
+                            <div class="btn-upload-option" style="border-color: var(--block-mint); color: var(--block-mint-dark); background: var(--block-mint-soft); box-shadow: 0 3px 0 #bce4de;">
                                 📷 Ambil Foto Kamera
                                 <input type="file" id="fotoAreaCam" accept="image/*" capture="environment" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
                             </div>
@@ -1056,8 +1077,8 @@
         "short_name": "PR Eng",
         "start_url": "./",
         "display": "standalone",
-        "background_color": "#eef2f6",
-        "theme_color": "#5b6cf9"
+        "background_color": "#e6ebf0",
+        "theme_color": "#5b6ad0"
     };
     const stringManifest = JSON.stringify(manifestData);
     const blob = new Blob([stringManifest], {type: 'application/json'});
@@ -1096,7 +1117,6 @@
         const targetTab = document.getElementById(tabId);
         if (!targetTab) return;
 
-        // Paksa reflow agar animasi tabSlideIn selalu berjalan ulang saat berpindah tab
         void targetTab.offsetWidth;
         targetTab.classList.add('active');
 
@@ -1767,11 +1787,11 @@
                 const isUrgent = item.urgensi === 'Urgent';
 
                 let fotoBarangHtml = item.fotoBarang && item.fotoBarang.length > 0 
-                    ? item.fotoBarang.map((url, i) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color: var(--block-indigo); font-weight:800; text-decoration:none;">[Foto ${i+1}]</a>`).join(' ')
+                    ? item.fotoBarang.map((url, i) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color: var(--block-indigo-dark); font-weight:800; text-decoration:none;">[Foto ${i+1}]</a>`).join('')
                     : '<span style="color: var(--ink-muted);">-</span>';
 
                 let fotoAreaHtml = item.fotoArea && item.fotoArea.length > 0 
-                    ? item.fotoArea.map((url, i) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color: var(--block-mint-dark); font-weight:800; text-decoration:none;">[Area ${i+1}]</a>`).join(' ')
+                    ? item.fotoArea.map((url, i) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color: var(--block-mint-dark); font-weight:800; text-decoration:none;">[Area ${i+1}]</a>`).join('')
                     : '<span style="color: var(--ink-muted);">-</span>';
 
                 tr.innerHTML = `
@@ -1783,10 +1803,10 @@
                         <strong style="color: var(--block-indigo-dark); display:block;">${escapeHtml(item.barang)}</strong>
                         <span style="font-size:11px; color: var(--ink-secondary);">Kode: ${escapeHtml(item.kode)} | Mesin: ${escapeHtml(item.mesin)}</span>
                     </td>
-                    <td><strong>${escapeHtml(item.qty)}</strong> <span style="font-size:11px; color: var(--ink-secondary);">${escapeHtml(item.satuan)}</span></td>
-                    <td style="font-size:11px;">
-                        <div style="margin-bottom:2px;">📸 ${fotoBarangHtml}</div>
-                        <div>📍 ${fotoAreaHtml}</div>
+                    <td class="nowrap-col"><strong>${escapeHtml(item.qty)}</strong> <span style="font-size:11px; color: var(--ink-secondary);">${escapeHtml(item.satuan)}</span></td>
+                    <td style="font-size:11px; min-width: 155px;">
+                        <div class="lampiran-links" style="margin-bottom:3px;">📸 ${fotoBarangHtml}</div>
+                        <div class="lampiran-links">📍 ${fotoAreaHtml}</div>
                     </td>
                     <td><span class="urgency-badge ${isUrgent ? 'urgency-urgent' : 'urgency-normal'}">${escapeHtml(item.urgensi)}</span></td>
                 `;
@@ -1867,10 +1887,10 @@
 
             const newBarangDiv = document.createElement('div');
             newBarangDiv.className = 'suggestion-item';
-            newBarangDiv.style.cssText = "background: var(--block-amber-soft); border-top: 2px dashed #fde68a;"; 
+            newBarangDiv.style.cssText = "background: var(--block-amber-soft); border-top: 2px dashed #e5c68c;"; 
             newBarangDiv.innerHTML = `
                 <div class="suggestion-name" style="color: var(--block-amber-dark);">✨ Gunakan "${escapeHtml(keyword)}" (Barang Baru)</div>
-                <div class="suggestion-code" style="color: #b45309;">Klik untuk isi manual kode barang</div>
+                <div class="suggestion-code" style="color: #9c6214;">Klik untuk isi manual kode barang</div>
             `;
             newBarangDiv.addEventListener('click', () => {
                 triggerVibration(15);
@@ -1996,9 +2016,9 @@
                         ${escapeHtml(item.namaBarang)}
                         <div style="font-weight:600; font-size:11px; color: var(--ink-secondary); margin-top:2px;">Mesin: ${escapeHtml(item.mesin)}</div>
                     </td>
-                    <td><span class="code-badge">${escapeHtml(item.kodeBarang)}</span></td>
-                    <td><strong style="color: var(--block-indigo-dark);">${item.jumlah}</strong> <span style="font-size:11px; color: var(--ink-secondary);">${escapeHtml(item.satuan)}</span></td>
-                    <td><span style="font-size:11px; font-weight:800; color: var(--block-mint-dark);">📸 ${item.fotoBarang.length} Brg | 📍 ${item.fotoArea.length} Area</span></td>
+                    <td class="nowrap-col"><span class="code-badge">${escapeHtml(item.kodeBarang)}</span></td>
+                    <td class="nowrap-col"><strong style="color: var(--block-indigo-dark);">${item.jumlah}</strong> <span style="font-size:11px; color: var(--ink-secondary);">${escapeHtml(item.satuan)}</span></td>
+                    <td class="nowrap-col"><span style="font-size:11px; font-weight:800; color: var(--block-mint-dark);">📸 ${item.fotoBarang.length} Brg | 📍 ${item.fotoArea.length} Area</span></td>
                     <td><span class="urgency-badge ${isUrgent ? 'urgency-urgent' : 'urgency-normal'}">${escapeHtml(item.urgensi)}</span></td>
                     <td style="text-align: center;">
                         <div class="action-btns">
