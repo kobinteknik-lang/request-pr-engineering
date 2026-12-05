@@ -13,7 +13,7 @@
     <style>
         /* =========================================================
            SOFT EYE-COMFORT GRADIENT & PUZZLE BOARD DESIGN SYSTEM
-           Gradasi Biru - Perak - Navy Lembut (Low-Glare Eye Comfort)
+           Gradasi Biru - Perak - Navy Lembut + Background Desktop
            ========================================================= */
         :root {
             --bg-gradient: linear-gradient(135deg, #dbeafe 0%, #e2e8f0 48%, #cbd5e1 100%);
@@ -77,14 +77,15 @@
             min-height: 100vh; 
             padding: 36px 16px 76px; 
             color: var(--ink-primary);
-            background: var(--bg-gradient);
+            background-color: #dbeafe;
             background-image: 
                 radial-gradient(circle at 14% 16%, rgba(59, 102, 196, 0.14) 0%, transparent 45%),
                 radial-gradient(circle at 86% 84%, rgba(30, 58, 138, 0.12) 0%, transparent 48%),
                 linear-gradient(var(--bg-grid) 1px, transparent 1px),
                 linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px),
-                linear-gradient(135deg, #dbeafe 0%, #e2e8f0 52%, #bfdbfe 100%);
-            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px, cover;
+                linear-gradient(135deg, rgba(219, 234, 254, 0.88), rgba(226, 232, 240, 0.90), rgba(191, 219, 254, 0.88)),
+                url('Background-Desktop.jpg');
+            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px, cover, cover;
             background-position: center;
             background-attachment: fixed;
             position: relative;
@@ -1222,10 +1223,15 @@
     };
     const stringManifest = JSON.stringify(manifestData);
     const blob = new Blob([stringManifest], {type: 'application/json'});
+    const manifestUrl = URL.createObjectURL(blob);
     const manifestLink = document.createElement('link');
     manifestLink.rel = 'manifest';
-    manifestLink.href = URL.createObjectURL(blob);
+    manifestLink.href = manifestUrl;
     document.head.appendChild(manifestLink);
+
+    window.addEventListener('pagehide', () => {
+        try { URL.revokeObjectURL(manifestUrl); } catch (e) {}
+    });
 
     let deferredPrompt;
     const pwaInstallBtn = document.getElementById('pwaInstallBtn');
@@ -1518,6 +1524,10 @@
         let modalHideTimer = null;
         let activeConfirmCallback = null;
 
+        function isModalOpen() {
+            return alertModal && alertModal.classList.contains('show');
+        }
+
         function closeModal(runCallback = false) {
             triggerVibration(15);
             clearTimeout(modalHideTimer);
@@ -1539,6 +1549,11 @@
 
         modalCloseBtn.addEventListener('click', () => closeModal(true));
         modalCancelBtn.addEventListener('click', () => closeModal(false));
+        alertModal.addEventListener('click', (e) => {
+            if (e.target === alertModal && isModalOpen()) {
+                closeModal(false);
+            }
+        });
 
         function showAlert(type, title, message, closeText = 'Oke', showCancel = false, cancelText = 'Batal', onConfirm = null) {
             if (!showCancel && !onConfirm) {
@@ -1798,14 +1813,19 @@
                 card.style.animationDelay = `${index * 0.04}s`;
                 card.innerHTML = `
                     <img src="data:${escapeHtml(item.mimeType)};base64,${escapeHtml(item.data)}" alt="preview">
-                    <button type="button" class="btn-delete-img" onclick="removePhoto('${type}', ${index})" title="Hapus foto ini" aria-label="Hapus foto ${index + 1}">✕</button>
+                    <button type="button" class="btn-delete-img" data-photo-type="${escapeHtml(type)}" data-photo-index="${index}" title="Hapus foto ini" aria-label="Hapus foto ${index + 1}">✕</button>
                 `;
                 container.appendChild(card);
             });
         }
 
-        window.removePhoto = function(type, index) {
-            if (isMutatingItem) return;
+        function handlePreviewDeleteClick(e) {
+            const btn = e.target.closest('.btn-delete-img');
+            if (!btn || isMutatingItem) return;
+            const type = btn.getAttribute('data-photo-type');
+            const index = parseInt(btn.getAttribute('data-photo-index'), 10);
+            if (isNaN(index)) return;
+
             isMutatingItem = true;
             try {
                 triggerVibration(20);
@@ -1821,7 +1841,9 @@
             } finally {
                 isMutatingItem = false;
             }
-        };
+        }
+        previewFotoBarang.addEventListener('click', handlePreviewDeleteClick);
+        previewFotoArea.addEventListener('click', handlePreviewDeleteClick);
 
         /* SINKRONISASI TAMPILAN MODE EDIT */
         function syncEditModeUI() {
@@ -1988,14 +2010,62 @@
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
                     return res.json();
                 })
-                .then(data => {
-                    if (Array.isArray(data)) databaseBarang = data;
+                .then(rawData => {
+                    if (Array.isArray(rawData)) {
+                        databaseBarang = rawData;
+                    } else if (rawData && Array.isArray(rawData.data)) {
+                        databaseBarang = rawData.data;
+                    }
                     showFormView();
                 })
                 .catch(error => {
                     console.warn("Gagal memuat database master:", error);
                     showFormView();
                 });
+        }
+
+        function normalizeHistoryArray(raw) {
+            if (Array.isArray(raw)) return raw;
+            if (raw && typeof raw === 'object') {
+                if (Array.isArray(raw.data)) return raw.data;
+                if (Array.isArray(raw.history)) return raw.history;
+                if (Array.isArray(raw.items)) return raw.items;
+            }
+            return [];
+        }
+
+        function applyHistoryFilter(animateRows = false) {
+            const searchEl = document.getElementById('searchHistoryInput');
+            const rawQuery = searchEl ? searchEl.value.toLowerCase().trim() : '';
+            const terms = rawQuery ? rawQuery.split(/\s+/) : [];
+
+            if (terms.length === 0) {
+                filteredHistoryList = [...historyDataList];
+            } else {
+                filteredHistoryList = historyDataList.filter(item => {
+                    if (!item || typeof item !== 'object') return false;
+                    const searchableText = [
+                        item.nama,
+                        item.barang,
+                        item.kode,
+                        item.mesin,
+                        item.grup,
+                        item.urgensi,
+                        item.keterangan,
+                        item.timestamp,
+                        item.satuan,
+                        item.qty !== undefined && item.qty !== null ? String(item.qty) : ''
+                    ]
+                        .filter(Boolean)
+                        .join(' ')
+                        .toLowerCase();
+
+                    return terms.every(term => searchableText.includes(term));
+                });
+            }
+
+            historyCurrentPage = 1;
+            renderHistoryTable(filteredHistoryList, animateRows);
         }
 
         function renderPaginationBar(container, totalItems, currentPage, onPageChange) {
@@ -2052,18 +2122,9 @@
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
                     return res.json();
                 })
-                .then(data => {
-                    if (Array.isArray(data) && data.length > 0) {
-                        historyDataList = data;
-                        filteredHistoryList = [...historyDataList];
-                        historyCurrentPage = 1;
-                        renderHistoryTable(filteredHistoryList, true);
-                    } else {
-                        historyDataList = [];
-                        filteredHistoryList = [];
-                        historyCurrentPage = 1;
-                        renderHistoryTable([], false);
-                    }
+                .then(rawData => {
+                    historyDataList = normalizeHistoryArray(rawData);
+                    applyHistoryFilter(true);
                 })
                 .catch(err => {
                     console.error("Gagal load history:", err);
@@ -2096,7 +2157,7 @@
                     tr.className = 'row-animate';
                     tr.style.animationDelay = `${idx * 0.025}s`;
                 }
-                const isUrgent = item.urgensi === 'Urgent';
+                const isUrgent = String(item.urgensi || '').toLowerCase() === 'urgent';
 
                 const validFotoBarang = Array.isArray(item.fotoBarang) ? item.fotoBarang.filter(isSafeHttpUrl) : [];
                 const validFotoArea = Array.isArray(item.fotoArea) ? item.fotoArea.filter(isSafeHttpUrl) : [];
@@ -2135,18 +2196,7 @@
         }
 
         document.getElementById('searchHistoryInput').addEventListener('input', function() {
-            const query = this.value.toLowerCase().trim();
-            filteredHistoryList = historyDataList.filter(item => {
-                return (item.nama && item.nama.toLowerCase().includes(query)) ||
-                       (item.barang && item.barang.toLowerCase().includes(query)) ||
-                       (item.kode && item.kode.toLowerCase().includes(query)) ||
-                       (item.mesin && item.mesin.toLowerCase().includes(query)) ||
-                       (item.grup && item.grup.toLowerCase().includes(query)) ||
-                       (item.urgensi && item.urgensi.toLowerCase().includes(query)) ||
-                       (item.keterangan && item.keterangan.toLowerCase().includes(query));
-            });
-            historyCurrentPage = 1;
-            renderHistoryTable(filteredHistoryList, false);
+            applyHistoryFilter(false);
         });
 
         try {
@@ -2360,8 +2410,8 @@
                     <td><span class="urgency-badge ${isUrgent ? 'urgency-urgent' : 'urgency-normal'}">${escapeHtml(item.urgensi)}</span></td>
                     <td style="text-align: center;">
                         <div class="action-btns">
-                            <button type="button" class="btn-action btn-edit" onclick="editBarang(${realIndex})" aria-label="Edit ${escapeHtml(item.namaBarang)}" title="Edit barang">✏️</button>
-                            <button type="button" class="btn-action btn-delete" onclick="hapusBarang(${realIndex})" aria-label="Hapus ${escapeHtml(item.namaBarang)}" title="Hapus barang">❌</button>
+                            <button type="button" class="btn-action btn-edit" data-action="edit" data-index="${realIndex}" aria-label="Edit ${escapeHtml(item.namaBarang)}" title="Edit barang">✏️</button>
+                            <button type="button" class="btn-action btn-delete" data-action="delete" data-index="${realIndex}" aria-label="Hapus ${escapeHtml(item.namaBarang)}" title="Hapus barang">❌</button>
                         </div>
                     </td>
                 `;
@@ -2375,7 +2425,7 @@
             });
         }
 
-        window.editBarang = function(index) {
+        function startEditItem(index) {
             if (isMutatingItem || index < 0 || index >= listBarangRequest.length) return;
             isMutatingItem = true;
             try {
@@ -2403,9 +2453,9 @@
             } finally {
                 isMutatingItem = false;
             }
-        };
+        }
 
-        window.hapusBarang = function(index) {
+        function confirmDeleteItem(index) {
             if (isMutatingItem || index < 0 || index >= listBarangRequest.length) return;
             triggerVibration(25);
             const item = listBarangRequest[index];
@@ -2436,7 +2486,21 @@
                     }
                 }
             );
-        };
+        }
+
+        barangTableBody.addEventListener('click', (e) => {
+            const btn = e.target.closest('.btn-action');
+            if (!btn || isMutatingItem) return;
+            const action = btn.getAttribute('data-action');
+            const index = parseInt(btn.getAttribute('data-index'), 10);
+            if (isNaN(index)) return;
+
+            if (action === 'edit') {
+                startEditItem(index);
+            } else if (action === 'delete') {
+                confirmDeleteItem(index);
+            }
+        });
 
         form.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
@@ -2572,12 +2636,17 @@
             }
         });
 
-        /* CLIENT-SIDE ANTI-INSPECT PROTECTION */
+        /* CLIENT-SIDE ANTI-INSPECT PROTECTION & ESCAPE MODAL */
         document.addEventListener('contextmenu', function (e) {
             e.preventDefault();
         });
 
         document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && isModalOpen()) {
+                e.preventDefault();
+                closeModal(false);
+                return;
+            }
             const key = (e.key || '').toLowerCase();
             if (e.key === 'F12' || e.keyCode === 123) {
                 e.preventDefault();
