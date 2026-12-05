@@ -1175,10 +1175,11 @@
 
         <!-- TAB 2: HISTORY INPUT -->
         <div id="historyTab" class="tab-content">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px;">
                 <input type="text" id="searchHistoryInput" placeholder="🔍 Cari nama / barang / mesin / grup / urgensi..." style="padding: 11px 14px; font-size: 13px;">
                 <button type="button" id="refreshHistoryBtn" onclick="loadHistoryData(true)" style="padding: 11px 16px; background: var(--block-sky); border: 2px solid var(--block-sky-dark); box-shadow: 0 4px 0 var(--block-sky-dark); color: white; border-radius: 14px; font-family: 'Nunito', sans-serif; font-weight: 800; cursor: pointer; white-space: nowrap; font-size: 12.5px; transition: transform 0.15s var(--ease-spring), box-shadow 0.15s var(--ease-smooth);">🔄 Refresh</button>
             </div>
+            <div id="historySummaryBar" style="margin-bottom: 10px; font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 800; color: var(--ink-secondary); display: none;"></div>
 
             <div class="table-responsive" style="max-height: 480px; overflow-y: auto;">
                 <table id="historyTable">
@@ -1313,6 +1314,7 @@
         const barangTableBody = document.querySelector('#barangTable tbody');
         const cartPaginationEl = document.getElementById('cartPagination');
         const historyPaginationEl = document.getElementById('historyPagination');
+        const historySummaryBar = document.getElementById('historySummaryBar');
 
         const alertModal = document.getElementById('customAlertModal');
         const modalIcon = document.getElementById('modalIcon');
@@ -1478,6 +1480,35 @@
             if (typeof url !== 'string') return false;
             const trimmed = url.trim();
             return /^https?:\/\//i.test(trimmed);
+        }
+
+        function parseAttachmentList(rawField) {
+            if (Array.isArray(rawField)) {
+                return rawField.map(v => (v === null || v === undefined) ? '' : String(v).trim()).filter(Boolean);
+            }
+            if (typeof rawField === 'string' && rawField.trim() !== '') {
+                const str = rawField.trim();
+                if (str.startsWith('[')) {
+                    try {
+                        const parsed = JSON.parse(str);
+                        if (Array.isArray(parsed)) {
+                            return parsed.map(v => (v === null || v === undefined) ? '' : String(v).trim()).filter(Boolean);
+                        }
+                    } catch (_) {}
+                }
+                return str.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+            }
+            return [];
+        }
+
+        function renderAttachmentLinks(list, prefixLabel, colorVar) {
+            const links = list.filter(isSafeHttpUrl);
+            if (links.length === 0) {
+                return '<span style="color: var(--ink-muted);">-</span>';
+            }
+            return links.map((url, i) =>
+                `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color: ${colorVar}; font-weight:800; text-decoration:none;">[${escapeHtml(prefixLabel)} ${i + 1}]</a>`
+            ).join('');
         }
 
         /* CUSTOM TOAST NOTIFICATION */
@@ -2030,8 +2061,24 @@
                 if (Array.isArray(raw.data)) return raw.data;
                 if (Array.isArray(raw.history)) return raw.history;
                 if (Array.isArray(raw.items)) return raw.items;
+                if (Array.isArray(raw.records)) return raw.records;
             }
             return [];
+        }
+
+        function updateHistorySummary(totalAll, totalFiltered, hasFilter) {
+            if (!historySummaryBar) return;
+            if (totalAll === 0) {
+                historySummaryBar.style.display = 'none';
+                historySummaryBar.textContent = '';
+                return;
+            }
+            historySummaryBar.style.display = 'block';
+            if (hasFilter) {
+                historySummaryBar.textContent = `Total riwayat diinput: ${totalAll} • Hasil pencarian: ${totalFiltered}`;
+            } else {
+                historySummaryBar.textContent = `Total semua riwayat yang pernah diinput: ${totalAll} data`;
+            }
         }
 
         function applyHistoryFilter(animateRows = false) {
@@ -2056,7 +2103,8 @@
                         item.satuan,
                         item.qty !== undefined && item.qty !== null ? String(item.qty) : ''
                     ]
-                        .filter(Boolean)
+                        .filter(val => val !== undefined && val !== null && String(val).trim() !== '')
+                        .map(val => String(val))
                         .join(' ')
                         .toLowerCase();
 
@@ -2064,6 +2112,7 @@
                 });
             }
 
+            updateHistorySummary(historyDataList.length, filteredHistoryList.length, terms.length > 0);
             historyCurrentPage = 1;
             renderHistoryTable(filteredHistoryList, animateRows);
         }
@@ -2115,7 +2164,7 @@
         window.loadHistoryData = function(vibrate = true) {
             if (vibrate) triggerVibration(15);
             const historyBody = document.getElementById('historyTableBody');
-            historyBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--ink-secondary); font-weight: 600;">🔄 Mengambil data dari server...</td></tr>';
+            historyBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--ink-secondary); font-weight: 600;">🔄 Mengambil seluruh riwayat dari server...</td></tr>';
 
             fetch(`${scriptURL}?action=getHistory`)
                 .then(res => {
@@ -2131,6 +2180,7 @@
                     historyDataList = [];
                     filteredHistoryList = [];
                     historyCurrentPage = 1;
+                    historySummaryBar.style.display = 'none';
                     historyPaginationEl.style.display = 'none';
                     historyBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--block-coral-dark); font-weight: 700;">❌ Gagal memuat data riwayat. Periksa koneksi internet/Apps Script Anda.</td></tr>';
                 });
@@ -2142,7 +2192,7 @@
 
             if (!data || data.length === 0) {
                 historyPaginationEl.style.display = 'none';
-                historyBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--ink-muted); font-weight: 600;">Tidak ada data ditemukan.</td></tr>';
+                historyBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--ink-muted); font-weight: 600;">Tidak ada data riwayat ditemukan.</td></tr>';
                 return;
             }
 
@@ -2157,34 +2207,39 @@
                     tr.className = 'row-animate';
                     tr.style.animationDelay = `${idx * 0.025}s`;
                 }
-                const isUrgent = String(item.urgensi || '').toLowerCase() === 'urgent';
+                const urgensiText = (item.urgensi !== undefined && item.urgensi !== null && String(item.urgensi).trim() !== '')
+                    ? String(item.urgensi).trim()
+                    : 'Normal';
+                const isUrgent = urgensiText.toLowerCase() === 'urgent';
 
-                const validFotoBarang = Array.isArray(item.fotoBarang) ? item.fotoBarang.filter(isSafeHttpUrl) : [];
-                const validFotoArea = Array.isArray(item.fotoArea) ? item.fotoArea.filter(isSafeHttpUrl) : [];
+                const parsedFotoBarang = parseAttachmentList(item.fotoBarang);
+                const parsedFotoArea = parseAttachmentList(item.fotoArea);
 
-                const fotoBarangHtml = validFotoBarang.length > 0
-                    ? validFotoBarang.map((url, i) => `<a href="${escapeHtml(url.trim())}" target="_blank" rel="noopener noreferrer" style="color: var(--block-indigo-dark); font-weight:800; text-decoration:none;">[Foto ${i+1}]</a>`).join('')
-                    : '<span style="color: var(--ink-muted);">-</span>';
+                const fotoBarangHtml = renderAttachmentLinks(parsedFotoBarang, 'Foto', 'var(--block-indigo-dark)');
+                const fotoAreaHtml = renderAttachmentLinks(parsedFotoArea, 'Area', 'var(--block-mint-dark)');
 
-                const fotoAreaHtml = validFotoArea.length > 0
-                    ? validFotoArea.map((url, i) => `<a href="${escapeHtml(url.trim())}" target="_blank" rel="noopener noreferrer" style="color: var(--block-mint-dark); font-weight:800; text-decoration:none;">[Area ${i+1}]</a>`).join('')
-                    : '<span style="color: var(--ink-muted);">-</span>';
+                const metaParts = [item.grup, item.timestamp].filter(v => v !== undefined && v !== null && String(v).trim() !== '');
+                const detailParts = [
+                    (item.kode !== undefined && item.kode !== null && String(item.kode).trim() !== '') ? `Kode: ${escapeHtml(item.kode)}` : '',
+                    (item.mesin !== undefined && item.mesin !== null && String(item.mesin).trim() !== '') ? `Mesin: ${escapeHtml(item.mesin)}` : ''
+                ].filter(Boolean);
 
                 tr.innerHTML = `
                     <td>
-                        <strong style="color: var(--ink-primary); display:block;">${escapeHtml(item.nama)}</strong>
-                        <span style="font-size:11px; color: var(--ink-secondary);">${escapeHtml(item.grup)} • ${escapeHtml(item.timestamp)}</span>
+                        <strong style="color: var(--ink-primary); display:block;">${escapeHtml(item.nama || '-')}</strong>
+                        <span style="font-size:11px; color: var(--ink-secondary);">${escapeHtml(metaParts.join(' • ') || '-')}</span>
                     </td>
                     <td>
-                        <strong style="color: var(--block-indigo-dark); display:block;">${escapeHtml(item.barang)}</strong>
-                        <span style="font-size:11px; color: var(--ink-secondary);">Kode: ${escapeHtml(item.kode)} | Mesin: ${escapeHtml(item.mesin)}</span>
+                        <strong style="color: var(--block-indigo-dark); display:block;">${escapeHtml(item.barang || '-')}</strong>
+                        <span style="font-size:11px; color: var(--ink-secondary);">${detailParts.join(' | ') || '-'}</span>
+                        ${item.keterangan ? `<div style="font-size:11px; color: var(--ink-muted); margin-top:2px;">Ket: ${escapeHtml(item.keterangan)}</div>` : ''}
                     </td>
-                    <td class="nowrap-col"><strong>${escapeHtml(item.qty)}</strong> <span style="font-size:11px; color: var(--ink-secondary);">${escapeHtml(item.satuan)}</span></td>
+                    <td class="nowrap-col"><strong>${escapeHtml(item.qty !== undefined && item.qty !== null ? item.qty : '-')}</strong> <span style="font-size:11px; color: var(--ink-secondary);">${escapeHtml(item.satuan || '')}</span></td>
                     <td style="font-size:11px; min-width: 155px;">
                         <div class="lampiran-links" style="margin-bottom:3px;">📸 ${fotoBarangHtml}</div>
                         <div class="lampiran-links">📍 ${fotoAreaHtml}</div>
                     </td>
-                    <td><span class="urgency-badge ${isUrgent ? 'urgency-urgent' : 'urgency-normal'}">${escapeHtml(item.urgensi)}</span></td>
+                    <td><span class="urgency-badge ${isUrgent ? 'urgency-urgent' : 'urgency-normal'}">${escapeHtml(urgensiText)}</span></td>
                 `;
                 historyBody.appendChild(tr);
             });
