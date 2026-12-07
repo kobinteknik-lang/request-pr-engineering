@@ -586,6 +586,46 @@
             transform: none !important; 
         }
 
+        /* Quick Chips (Mesin & Barang Terakhir) */
+        .recent-chips-row {
+            display: none;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-top: 7px;
+        }
+        .recent-chips-row.active {
+            display: flex;
+        }
+        .recent-chip-label {
+            font-family: 'Nunito', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--ink-muted);
+        }
+        .recent-chip-btn {
+            background: var(--tile-sub);
+            color: var(--ink-secondary);
+            border: 1.5px solid var(--tile-border);
+            border-radius: 9px;
+            padding: 3px 9px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            max-width: 190px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            transition: transform 0.14s var(--ease-spring), background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+        .recent-chip-btn:hover {
+            background: var(--block-indigo-soft);
+            color: var(--block-indigo);
+            border-color: var(--block-indigo-border);
+            transform: translateY(-1px);
+        }
+
         .puzzle-sub-panel {
             background: var(--sub-panel-bg);
             padding: 22px;
@@ -683,11 +723,33 @@
             pointer-events: none;
         }
 
-        .upload-hint-text {
+        .upload-hint-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
             margin-top: 6px;
             font-size: 11px;
             font-weight: 600;
             color: var(--ink-muted);
+        }
+
+        .inherited-area-badge {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            background: var(--block-sky-soft);
+            color: var(--block-sky);
+            border: 1.5px solid var(--block-sky-border);
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 10.5px;
+            font-weight: 800;
+        }
+        .inherited-area-badge.active {
+            display: inline-flex;
         }
 
         .photo-counter-pill {
@@ -720,8 +782,8 @@
 
         .img-preview-card {
             position: relative;
-            width: 82px;
-            height: 82px;
+            width: 86px;
+            height: 86px;
             border-radius: 16px;
             overflow: visible;
             border: 2px solid var(--tile-border);
@@ -733,7 +795,7 @@
         }
 
         .img-preview-card:hover {
-            transform: translateY(-3px) rotate(1.5deg);
+            transform: translateY(-3px);
             box-shadow: inset 0 2px 0 var(--tile-bevel), 0 8px 0 var(--tile-shadow);
         }
 
@@ -750,17 +812,55 @@
             display: block;
         }
 
-        .img-zoom-badge {
+        .img-seq-badge {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #ffffff;
+            font-family: 'Nunito', sans-serif;
+            font-size: 9.5px;
+            font-weight: 900;
+            padding: 1px 6px;
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
+        .img-order-bar {
             position: absolute;
             bottom: 4px;
             left: 4px;
-            background: rgba(15, 23, 42, 0.72);
-            color: #ffffff;
-            font-size: 10px;
-            font-weight: 800;
-            padding: 2px 5px;
-            border-radius: 6px;
+            right: 4px;
+            display: flex;
+            justify-content: space-between;
+            gap: 4px;
             pointer-events: none;
+        }
+
+        .btn-order-img {
+            pointer-events: auto;
+            background: rgba(15, 23, 42, 0.78);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 6px;
+            width: 20px;
+            height: 18px;
+            font-size: 9px;
+            font-weight: 900;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.14s ease, transform 0.14s var(--ease-spring);
+        }
+        .btn-order-img:hover:not(:disabled) {
+            background: var(--block-indigo);
+            transform: scale(1.08);
+        }
+        .btn-order-img:disabled {
+            opacity: 0.28;
+            cursor: not-allowed;
         }
 
         .btn-delete-img {
@@ -936,7 +1036,6 @@
 
         .btn-clear-list:disabled { opacity: 0.45; cursor: not-allowed; }
 
-        /* Cart Filter Bar (Blok 3) */
         .cart-filter-bar {
             display: none;
             align-items: center;
@@ -1058,7 +1157,7 @@
 
         .loader-progress-box {
             display: none;
-            width: min(380px, 100%);
+            width: min(390px, 100%);
             margin-top: 16px;
             background: var(--tile-surface);
             border: 2px solid var(--tile-border);
@@ -1131,6 +1230,33 @@
             text-align: center;
         }
 
+        .btn-cancel-upload {
+            display: none;
+            margin-top: 10px;
+            padding: 7px 14px;
+            border-radius: 11px;
+            border: 2px solid var(--block-coral-border);
+            background: var(--block-coral-soft);
+            color: var(--block-coral);
+            font-family: 'Nunito', sans-serif;
+            font-size: 11.5px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: transform 0.15s var(--ease-spring), opacity 0.15s ease;
+        }
+        .btn-cancel-upload.visible {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-cancel-upload:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+        .btn-cancel-upload:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
         .search-input-wrap { position: relative; flex: 1; }
         .btn-clear-search {
             position: absolute;
@@ -1164,7 +1290,7 @@
             margin-bottom: 10px;
         }
 
-        .filter-chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
+        .filter-chip-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
         .filter-chip {
             padding: 5px 11px;
@@ -1183,6 +1309,17 @@
             background: var(--block-indigo-soft);
             border-color: var(--block-indigo-border);
             color: var(--block-indigo);
+        }
+
+        .history-group-select {
+            width: auto !important;
+            padding: 5px 10px !important;
+            border-radius: 10px !important;
+            font-family: 'Nunito', sans-serif !important;
+            font-size: 11.5px !important;
+            font-weight: 800 !important;
+            box-shadow: none !important;
+            transform: none !important;
         }
 
         .table-responsive { 
@@ -1235,13 +1372,18 @@
 
         .nowrap-col { white-space: nowrap; }
         .lampiran-links { display: flex; flex-wrap: wrap; gap: 4px 6px; line-height: 1.35; }
-        .lampiran-links a {
-            display: inline-block;
+        .lampiran-btn-link {
+            background: transparent;
+            border: none;
             padding: 1px 5px;
             border-radius: 6px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
             transition: background-color 0.15s ease, transform 0.15s var(--ease-spring);
         }
-        .lampiran-links a:hover {
+        .lampiran-btn-link:hover {
             background: rgba(59, 102, 196, 0.16);
             transform: translateY(-1px);
         }
@@ -1276,22 +1418,31 @@
         .urgency-normal { background: var(--block-sky-soft); color: var(--block-sky); border: 1.5px solid var(--block-sky-border); box-shadow: 0 2px 0 var(--block-sky-border); }
         .urgency-urgent { background: var(--block-coral-soft); color: var(--block-coral); border: 1.5px solid var(--block-coral-border); box-shadow: 0 2px 0 var(--block-coral-border); }
 
-        .action-btns { display: flex; gap: 6px; justify-content: center; }
+        .action-btns { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
         .btn-action { 
             border: none; 
-            padding: 7px 9px; 
+            padding: 6px 8px; 
             border-radius: 10px; 
             cursor: pointer; 
             color: white; 
-            font-size: 12px; 
+            font-size: 11.5px; 
             font-weight: 800; 
             transition: transform 0.15s var(--ease-spring), box-shadow 0.14s ease; 
         }
         .btn-action:hover:not(:disabled) { transform: translateY(-2px) scale(1.05); }
         .btn-action:active:not(:disabled) { transform: translateY(2px) scale(0.95); box-shadow: none !important; }
         .btn-action:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-move {
+            background: var(--tile-sub);
+            color: var(--ink-primary);
+            border: 1.5px solid var(--tile-border);
+            box-shadow: 0 2px 0 var(--tile-shadow);
+            padding: 5px 7px;
+            font-size: 10px;
+        }
         .btn-edit { background: var(--block-amber); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 0 var(--block-amber-dark); }
         .btn-clone { background: var(--block-sky); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 0 var(--block-sky-dark); }
+        .btn-dup { background: var(--block-mint); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 0 var(--block-mint-dark); }
         .btn-delete { background: var(--block-coral); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 0 var(--block-coral-dark); }
         .btn-reuse {
             background: var(--block-indigo-soft);
@@ -1387,10 +1538,11 @@
 
         .custom-modal-overlay.show .custom-modal { transform: scale(1) translateY(0); }
 
-        .lightbox-card { max-width: 560px; padding: 18px; }
+        .lightbox-card { max-width: 580px; padding: 18px; }
 
         .lightbox-img-wrap {
             width: 100%;
+            min-height: 220px;
             max-height: 60vh;
             border-radius: 16px;
             overflow: hidden;
@@ -1519,7 +1671,7 @@
             .control-btn { padding: 8px 11px; font-size: 11.5px; }
             .draft-status { max-width: calc(100vw - 20px); font-size: 11px; top: 10px; left: 10px; }
             #toastContainer { top: 48px; right: 10px; left: 10px; max-width: none; }
-            #barangTable { min-width: 650px; }
+            #barangTable { min-width: 680px; }
             #historyTable { min-width: 780px; }
             .upload-options-group { flex-direction: column; }
             .form-row { flex-direction: column; gap: 0; }
@@ -1565,6 +1717,9 @@
                 <div class="loader-bar-fill" id="loaderBarFill"></div>
             </div>
             <div class="loader-batch-meta" id="loaderBatchMeta"></div>
+            <div style="text-align: center;">
+                <button type="button" id="cancelRemainingBatchesBtn" class="btn-cancel-upload">⏹️ Batalkan Sisa Gelombang</button>
+            </div>
         </div>
     </div>
 
@@ -1589,9 +1744,10 @@
                 <img id="lightboxImage" src="" alt="Pratinjau ukuran penuh">
                 <button type="button" class="lightbox-nav-btn next" id="lightboxNextBtn" aria-label="Foto berikutnya">›</button>
             </div>
-            <div style="display: flex; gap: 10px;">
-                <button type="button" id="lightboxDeleteBtn" class="modal-btn" style="background: var(--block-coral); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 0 var(--block-coral-dark); color: white;">🗑️ Hapus Foto</button>
-                <button type="button" id="lightboxCloseBtn" class="modal-btn" style="background: var(--block-indigo); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 0 var(--block-indigo-dark); color: white;">Tutup</button>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a id="lightboxExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="modal-btn" style="flex: 1; min-width: 120px; text-decoration: none; display: none; align-items: center; justify-content: center; background: var(--block-sky); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 0 var(--block-sky-dark); color: white;">🔗 Buka Tab Baru</a>
+                <button type="button" id="lightboxDeleteBtn" class="modal-btn" style="flex: 1; min-width: 110px; background: var(--block-coral); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 0 var(--block-coral-dark); color: white;">🗑️ Hapus Foto</button>
+                <button type="button" id="lightboxCloseBtn" class="modal-btn" style="flex: 1; min-width: 100px; background: var(--block-indigo); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 0 var(--block-indigo-dark); color: white;">Tutup</button>
             </div>
         </div>
     </div>
@@ -1672,6 +1828,7 @@
                         <label for="barangInput">Nama Barang / Sparepart<span class="required-asterisk">*</span></label>
                         <input type="text" id="barangInput" autocomplete="off" placeholder="Ketik nama atau kode barang...">
                         <div id="suggestions" class="suggestions-box"></div>
+                        <div class="recent-chips-row" id="recentBarangChips"></div>
                     </div>
                     
                     <div class="form-group">
@@ -1707,6 +1864,7 @@
                         <div class="form-group">
                             <label for="mesinInput">Untuk Mesin<span class="required-asterisk">*</span></label>
                             <input type="text" id="mesinInput" placeholder="Nama / Kode mesin...">
+                            <div class="recent-chips-row" id="recentMesinChips"></div>
                         </div>
                         <div class="form-group">
                             <label for="urgensiSelect">Tingkat Urgensi</label>
@@ -1737,7 +1895,9 @@
                                 🖼️ Pilih Galeri / File (Multi)
                             </label>
                         </div>
-                        <div class="upload-hint-text">Bisa pilih sekaligus beberapa foto dari galeri atau file manager hingga total 3 foto.</div>
+                        <div class="upload-hint-row">
+                            <span>Bisa pilih sekaligus beberapa foto dari galeri/file manager. Gunakan panah ◀ ▶ untuk atur urutan.</span>
+                        </div>
                         <div id="previewFotoBarang" class="image-preview-container"></div>
                     </div>
 
@@ -1756,7 +1916,10 @@
                                 🖼️ Pilih Galeri / File (Multi)
                             </label>
                         </div>
-                        <div class="upload-hint-text">Bisa pilih sekaligus 1 sampai 5 foto dari galeri atau file manager.</div>
+                        <div class="upload-hint-row">
+                            <span>Bisa pilih sekaligus 1–5 foto dari galeri/file manager.</span>
+                            <span class="inherited-area-badge" id="inheritedAreaBadge">🔗 Disalin dari item sebelumnya</span>
+                        </div>
                         <div id="previewFotoArea" class="image-preview-container"></div>
                     </div>
                     
@@ -1766,7 +1929,7 @@
                     </div>
                 </div>
 
-                <!-- Blok 3: TABEL KERANJANG DAFTAR BARANG (MAX 50 + TANGGAL + FILTER) -->
+                <!-- Blok 3: TABEL KERANJANG DAFTAR BARANG (MAX 50 + TANGGAL + FILTER + URUTAN + DUPLIKAT) -->
                 <div class="section-block" style="padding-bottom: 16px;">
                     <div class="section-block-title" style="margin-bottom: 10px;">
                         <span>📦 Blok 3 · Daftar Permintaan Barang</span>
@@ -1834,6 +1997,14 @@
                     <button type="button" class="filter-chip active" data-urg="ALL">Semua</button>
                     <button type="button" class="filter-chip" data-urg="URGENT">🔴 Urgent</button>
                     <button type="button" class="filter-chip" data-urg="NORMAL">🔵 Normal</button>
+                    <select id="historyGroupFilter" class="history-group-select" aria-label="Filter berdasarkan Grup">
+                        <option value="ALL">Semua Grup</option>
+                        <option value="Group A">Group A</option>
+                        <option value="Group B">Group B</option>
+                        <option value="Group C">Group C</option>
+                        <option value="Group D">Group D</option>
+                        <option value="Nonshift">Nonshift</option>
+                    </select>
                 </div>
                 <div id="historySummaryBar" style="font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 800; color: var(--ink-secondary); display: none;"></div>
             </div>
@@ -1863,7 +2034,6 @@
     <footer class="footer">
         &copy; 2026 Departemen Engineering - Sistem PR Internal
     </footer>
-
     <script>
     function triggerVibration(duration = 20) {
         if ('vibrate' in navigator) {
@@ -1959,11 +2129,15 @@
         const loaderPctText = document.getElementById('loaderPctText');
         const loaderBarFill = document.getElementById('loaderBarFill');
         const loaderBatchMeta = document.getElementById('loaderBatchMeta');
+        const cancelRemainingBatchesBtn = document.getElementById('cancelRemainingBatchesBtn');
 
         const itemInputPanel = document.getElementById('itemInputPanel');
         const identitySectionBlock = document.getElementById('identitySectionBlock');
         const fotoBarangGroup = document.getElementById('fotoBarangGroup');
         const fotoAreaGroup = document.getElementById('fotoAreaGroup');
+        const inheritedAreaBadge = document.getElementById('inheritedAreaBadge');
+        const recentBarangChips = document.getElementById('recentBarangChips');
+        const recentMesinChips = document.getElementById('recentMesinChips');
         const toastContainer = document.getElementById('toastContainer');
         const submitStatusNote = document.getElementById('submitStatusNote');
 
@@ -2014,6 +2188,7 @@
         const refreshHistoryBtn = document.getElementById('refreshHistoryBtn');
         const searchHistoryInput = document.getElementById('searchHistoryInput');
         const clearSearchHistoryBtn = document.getElementById('clearSearchHistoryBtn');
+        const historyGroupFilter = document.getElementById('historyGroupFilter');
 
         const completionPct = document.getElementById('completionPct');
         const segFill1 = document.getElementById('segFill1');
@@ -2035,19 +2210,20 @@
         const lightboxImage = document.getElementById('lightboxImage');
         const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
         const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+        const lightboxExternalLink = document.getElementById('lightboxExternalLink');
         const lightboxDeleteBtn = document.getElementById('lightboxDeleteBtn');
         const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
-        let lightboxTarget = null;
+        let lightboxState = null;
 
         // URL Google Apps Script
         const scriptURL = "https://script.google.com/macros/s/AKfycbwCmHgPxWEUP8iPvT3x5gEql8NUz16WkmxpdhNLWT7GcdSCMOvL2OOe0_G7YIoTFUDPTw/exec";
 
-        /* KONFIGURASI CHUNKED UPLOAD & PAGINASI */
         const PAGE_SIZE = 10;
         const MAX_ITEMS = 50;
         const CHUNK_SIZE = 5;
 
         let currentUploadPct = 0;
+        let cancelRemainingRequested = false;
 
         function setLoaderProgress(pct, stageText, mode = 'normal', batchMetaText = null) {
             const clamped = Math.max(0, Math.min(100, Math.round(pct)));
@@ -2073,9 +2249,15 @@
         }
 
         function showUploadLoader(totalItems, totalPhotos, totalBatches) {
+            cancelRemainingRequested = false;
             if (loaderTitle) loaderTitle.textContent = 'Mengirim Request PR (Bertahap)...';
             if (loaderSubtext) loaderSubtext.textContent = `${totalItems} item • ${totalPhotos} foto • ${totalBatches} gelombang (maks ${CHUNK_SIZE} item/gelombang)`;
             if (loaderProgressBox) loaderProgressBox.classList.add('active');
+            if (cancelRemainingBatchesBtn) {
+                cancelRemainingBatchesBtn.disabled = false;
+                cancelRemainingBatchesBtn.textContent = '⏹️ Batalkan Sisa Gelombang';
+                cancelRemainingBatchesBtn.classList.toggle('visible', totalBatches > 1);
+            }
             setLoaderProgress(0, 'Menyiapkan gelombang 1...', 'normal', `0 / ${totalItems} item tersimpan`);
 
             if (loader) {
@@ -2087,14 +2269,15 @@
         }
 
         function finishUploadLoader(isSuccess, messageText, sentItems, totalItems) {
+            if (cancelRemainingBatchesBtn) cancelRemainingBatchesBtn.classList.remove('visible');
             if (isSuccess) {
                 setLoaderProgress(100, messageText || 'Selesai — 100% tersimpan!', 'done', `${totalItems} / ${totalItems} item tersimpan`);
                 if (loaderTitle) loaderTitle.textContent = 'Pengiriman Selesai!';
                 if (loaderSubtext) loaderSubtext.textContent = 'Menyinkronkan data riwayat...';
             } else {
-                setLoaderProgress(currentUploadPct, messageText || 'Gelombang gagal dikirim', 'error', `${sentItems} / ${totalItems} item tersimpan`);
-                if (loaderTitle) loaderTitle.textContent = 'Pengiriman Tertunda';
-                if (loaderSubtext) loaderSubtext.textContent = 'Item yang belum terkirim tetap aman di draft';
+                setLoaderProgress(currentUploadPct, messageText || 'Pengiriman dihentikan', 'error', `${sentItems} / ${totalItems} item tersimpan`);
+                if (loaderTitle) loaderTitle.textContent = 'Pengiriman Dihentikan';
+                if (loaderSubtext) loaderSubtext.textContent = 'Item yang belum terkirim tetap aman di daftar';
             }
         }
 
@@ -2105,13 +2288,23 @@
                 setTimeout(() => {
                     loader.style.display = 'none';
                     if (loaderProgressBox) loaderProgressBox.classList.remove('active');
+                    if (cancelRemainingBatchesBtn) cancelRemainingBatchesBtn.classList.remove('visible');
                     if (loaderBatchMeta) loaderBatchMeta.textContent = '';
                     setLoaderProgress(0, 'Menyiapkan data...', 'normal');
                 }, 320);
             }, delayMs);
         }
 
-        /* DARK / LIGHT MODE TOGGLE */
+        if (cancelRemainingBatchesBtn) {
+            cancelRemainingBatchesBtn.addEventListener('click', () => {
+                if (!isSubmitting || cancelRemainingRequested) return;
+                cancelRemainingRequested = true;
+                cancelRemainingBatchesBtn.disabled = true;
+                cancelRemainingBatchesBtn.textContent = '⏳ Menghentikan setelah gelombang aktif...';
+                showToast('info', 'Membatalkan Sisa Gelombang', 'Gelombang yang sedang berjalan akan diselesaikan, lalu sisa gelombang berikutnya dihentikan.');
+            });
+        }
+
         function applyTheme(isDark) {
             document.body.classList.toggle('dark-mode', isDark);
             if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
@@ -2164,6 +2357,10 @@
         let historyCurrentPage = 1;
         let filteredHistoryList = [];
         let historyUrgencyFilter = 'ALL';
+        let historyGroupValue = 'ALL';
+        let recentMesinList = [];
+        let recentBarangList = [];
+        let isAreaInherited = false;
 
         window.addEventListener('beforeunload', (e) => {
             if (isSubmitting || listBarangRequest.length > 0) {
@@ -2214,6 +2411,95 @@
 
         function generateRequestId() {
             return 'REQ-' + Date.now() + '-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        }
+
+        function setInheritedBadge(visible) {
+            isAreaInherited = !!visible;
+            if (inheritedAreaBadge) {
+                inheritedAreaBadge.classList.toggle('active', isAreaInherited);
+            }
+        }
+
+        function recordRecentUsage(mesinVal, barangObj) {
+            if (mesinVal && mesinVal.trim()) {
+                const mTrim = mesinVal.trim();
+                recentMesinList = [mTrim, ...recentMesinList.filter(x => x.toLowerCase() !== mTrim.toLowerCase())].slice(0, 4);
+            }
+            if (barangObj && barangObj.namaBarang && barangObj.namaBarang.trim()) {
+                const bTrim = barangObj.namaBarang.trim();
+                const kTrim = (barangObj.kodeBarang || 'BARANG BARU').trim();
+                recentBarangList = [
+                    { nama: bTrim, kode: kTrim },
+                    ...recentBarangList.filter(x => x.nama.toLowerCase() !== bTrim.toLowerCase())
+                ].slice(0, 4);
+            }
+            renderRecentChips();
+        }
+
+        function renderRecentChips() {
+            if (recentMesinChips) {
+                if (recentMesinList.length === 0) {
+                    recentMesinChips.classList.remove('active');
+                    recentMesinChips.innerHTML = '';
+                } else {
+                    recentMesinChips.classList.add('active');
+                    recentMesinChips.innerHTML = '<span class="recent-chip-label">Mesin terakhir:</span>' +
+                        recentMesinList.map((m, idx) =>
+                            `<button type="button" class="recent-chip-btn" data-recent-mesin="${idx}" title="${escapeHtml(m)}">${escapeHtml(m)}</button>`
+                        ).join('');
+                }
+            }
+
+            if (recentBarangChips) {
+                if (recentBarangList.length === 0) {
+                    recentBarangChips.classList.remove('active');
+                    recentBarangChips.innerHTML = '';
+                } else {
+                    recentBarangChips.classList.add('active');
+                    recentBarangChips.innerHTML = '<span class="recent-chip-label">Barang terakhir:</span>' +
+                        recentBarangList.map((b, idx) =>
+                            `<button type="button" class="recent-chip-btn" data-recent-barang="${idx}" title="${escapeHtml(b.nama)} (${escapeHtml(b.kode)})">${escapeHtml(b.nama)}</button>`
+                        ).join('');
+                }
+            }
+        }
+
+        if (recentMesinChips) {
+            recentMesinChips.addEventListener('click', (e) => {
+                const btn = e.target.closest('.recent-chip-btn');
+                if (!btn) return;
+                const idx = parseInt(btn.getAttribute('data-recent-mesin'), 10);
+                if (!isNaN(idx) && recentMesinList[idx]) {
+                    triggerVibration(12);
+                    mesinInput.value = recentMesinList[idx];
+                    mesinInput.classList.remove('field-invalid');
+                    updateProgressIndicator();
+                    saveDraft();
+                }
+            });
+        }
+
+        if (recentBarangChips) {
+            recentBarangChips.addEventListener('click', (e) => {
+                const btn = e.target.closest('.recent-chip-btn');
+                if (!btn) return;
+                const idx = parseInt(btn.getAttribute('data-recent-barang'), 10);
+                if (!isNaN(idx) && recentBarangList[idx]) {
+                    triggerVibration(12);
+                    const picked = recentBarangList[idx];
+                    barangInput.value = picked.nama;
+                    barangInput.classList.remove('field-invalid');
+                    kodeInput.value = picked.kode;
+                    if (!picked.kode || picked.kode.toUpperCase() === 'BARANG BARU') {
+                        kodeInput.readOnly = false;
+                        kodeInput.placeholder = 'Isi kode manual / BARANG BARU';
+                    } else {
+                        kodeInput.readOnly = true;
+                    }
+                    updateProgressIndicator();
+                    saveDraft();
+                }
+            });
         }
 
         function openDraftDB() {
@@ -2332,13 +2618,30 @@
             return [];
         }
 
-        function renderAttachmentLinks(list, prefixLabel, colorVar) {
+        function extractDriveFileId(url) {
+            if (!url) return '';
+            const m1 = url.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
+            if (m1 && m1[1]) return m1[1];
+            const m2 = url.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+            if (m2 && m2[1]) return m2[1];
+            return '';
+        }
+
+        function getViewableImageSrc(url) {
+            const driveId = extractDriveFileId(url);
+            if (driveId) {
+                return `https://lh3.googleusercontent.com/d/${driveId}=w1000`;
+            }
+            return url;
+        }
+
+        function renderAttachmentButtons(list, prefixLabel, colorVar, histRealIdx, kindKey) {
             const links = list.filter(isSafeHttpUrl);
             if (links.length === 0) {
                 return '<span style="color: var(--ink-muted);">-</span>';
             }
-            return links.map((url, i) =>
-                `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color: ${colorVar}; font-weight:800; text-decoration:none;">[${escapeHtml(prefixLabel)} ${i + 1}]</a>`
+            return links.map((_, i) =>
+                `<button type="button" class="lampiran-btn-link" style="color: ${colorVar};" data-hist-preview="${histRealIdx}" data-hist-kind="${kindKey}" data-hist-photo-idx="${i}" title="Lihat foto di pratinjau">[${escapeHtml(prefixLabel)} ${i + 1}]</button>`
             ).join('');
         }
 
@@ -2446,13 +2749,16 @@
             }
         }
 
-        function openLightbox(type, index) {
+        function openDraftLightbox(type, index) {
             const arr = type === 'barang' ? currentFotoBarang : currentFotoArea;
             if (!arr || index < 0 || index >= arr.length) return;
             const item = arr[index];
-            lightboxTarget = { type, index };
+            lightboxState = { source: 'draft', type, index };
             lightboxCaption.textContent = `${type === 'barang' ? '📸 Foto Barang' : '📍 Foto Area'} (${index + 1} dari ${arr.length})`;
             lightboxImage.src = `data:${item.mimeType};base64,${item.data}`;
+
+            if (lightboxExternalLink) lightboxExternalLink.style.display = 'none';
+            if (lightboxDeleteBtn) lightboxDeleteBtn.style.display = 'inline-block';
 
             const showNav = arr.length > 1;
             if (lightboxPrevBtn) lightboxPrevBtn.style.display = showNav ? 'flex' : 'none';
@@ -2466,19 +2772,55 @@
             });
         }
 
+        function openHistoryLightbox(histIdx, kindKey, photoIdx) {
+            const rowItem = filteredHistoryList[histIdx];
+            if (!rowItem) return;
+            const urls = parseAttachmentList(kindKey === 'barang' ? rowItem.fotoBarang : rowItem.fotoArea).filter(isSafeHttpUrl);
+            if (!urls.length || photoIdx < 0 || photoIdx >= urls.length) return;
+
+            const currentUrl = urls[photoIdx];
+            lightboxState = { source: 'history', histIdx, kindKey, photoIdx, urls };
+            lightboxCaption.textContent = `${kindKey === 'barang' ? '📸 Foto Barang' : '📍 Foto Area'} — ${rowItem.barang || 'Item'} (${photoIdx + 1}/${urls.length})`;
+            lightboxImage.src = getViewableImageSrc(currentUrl);
+
+            if (lightboxExternalLink) {
+                lightboxExternalLink.href = currentUrl;
+                lightboxExternalLink.style.display = 'inline-flex';
+            }
+            if (lightboxDeleteBtn) lightboxDeleteBtn.style.display = 'none';
+
+            const showNav = urls.length > 1;
+            if (lightboxPrevBtn) lightboxPrevBtn.style.display = showNav ? 'flex' : 'none';
+            if (lightboxNextBtn) lightboxNextBtn.style.display = showNav ? 'flex' : 'none';
+
+            photoLightboxModal.style.pointerEvents = 'auto';
+            photoLightboxModal.style.display = 'flex';
+            requestAnimationFrame(() => {
+                photoLightboxModal.classList.add('show');
+                photoLightboxModal.style.opacity = '1';
+            });
+        }
+
         function navigateLightbox(step) {
-            if (!lightboxTarget) return;
-            const arr = lightboxTarget.type === 'barang' ? currentFotoBarang : currentFotoArea;
-            if (!arr || arr.length <= 1) return;
-            const nextIdx = (lightboxTarget.index + step + arr.length) % arr.length;
-            openLightbox(lightboxTarget.type, nextIdx);
+            if (!lightboxState) return;
+            if (lightboxState.source === 'draft') {
+                const arr = lightboxState.type === 'barang' ? currentFotoBarang : currentFotoArea;
+                if (!arr || arr.length <= 1) return;
+                const nextIdx = (lightboxState.index + step + arr.length) % arr.length;
+                openDraftLightbox(lightboxState.type, nextIdx);
+            } else if (lightboxState.source === 'history') {
+                const urls = lightboxState.urls || [];
+                if (urls.length <= 1) return;
+                const nextIdx = (lightboxState.photoIdx + step + urls.length) % urls.length;
+                openHistoryLightbox(lightboxState.histIdx, lightboxState.kindKey, nextIdx);
+            }
         }
 
         function closeLightbox() {
             photoLightboxModal.classList.remove('show');
             photoLightboxModal.style.opacity = '0';
             photoLightboxModal.style.pointerEvents = 'none';
-            lightboxTarget = null;
+            lightboxState = null;
             setTimeout(() => {
                 photoLightboxModal.style.display = 'none';
                 lightboxImage.src = '';
@@ -2495,8 +2837,8 @@
         }
         if (lightboxDeleteBtn) {
             lightboxDeleteBtn.addEventListener('click', () => {
-                if (!lightboxTarget) return;
-                const { type, index } = lightboxTarget;
+                if (!lightboxState || lightboxState.source !== 'draft') return;
+                const { type, index } = lightboxState;
                 closeLightbox();
                 deletePhotoByIndex(type, index);
             });
@@ -2767,6 +3109,7 @@
                         renderPreviews(currentFotoBarang, previewFotoBarang, 'barang');
                     } else {
                         currentFotoArea = [...currentFotoArea, ...newConverted];
+                        setInheritedBadge(false);
                         renderPreviews(currentFotoArea, previewFotoArea, 'area');
                     }
                     updatePhotoCounters();
@@ -2844,14 +3187,47 @@
                 card.style.animationDelay = `${index * 0.04}s`;
                 card.setAttribute('data-zoom-type', type);
                 card.setAttribute('data-zoom-index', index);
-                card.title = 'Klik untuk memperbesar foto';
+                card.title = 'Klik gambar untuk memperbesar';
+
+                const seqLabel = type === 'barang' ? `#${index + 1}` : `Area #${index + 1}`;
+                const canLeft = index > 0;
+                const canRight = index < base64Arr.length - 1;
+
                 card.innerHTML = `
                     <img src="data:${escapeHtml(item.mimeType)};base64,${escapeHtml(item.data)}" alt="preview">
-                    <span class="img-zoom-badge">🔍</span>
+                    <span class="img-seq-badge">${escapeHtml(seqLabel)}</span>
                     <button type="button" class="btn-delete-img" data-photo-type="${escapeHtml(type)}" data-photo-index="${index}" title="Hapus foto ini" aria-label="Hapus foto ${index + 1}">✕</button>
+                    <div class="img-order-bar">
+                        <button type="button" class="btn-order-img" data-move-type="${escapeHtml(type)}" data-move-index="${index}" data-move-dir="-1" ${canLeft ? '' : 'disabled'} title="Geser ke kiri" aria-label="Geser foto ${index + 1} ke kiri">◀</button>
+                        <button type="button" class="btn-order-img" data-move-type="${escapeHtml(type)}" data-move-index="${index}" data-move-dir="1" ${canRight ? '' : 'disabled'} title="Geser ke kanan" aria-label="Geser foto ${index + 1} ke kanan">▶</button>
+                    </div>
                 `;
                 container.appendChild(card);
             });
+        }
+
+        function movePhotoByIndex(type, index, dir) {
+            if (isMutatingItem || isSubmitting || isNaN(index) || isNaN(dir)) return;
+            const targetArr = type === 'barang' ? currentFotoBarang : currentFotoArea;
+            const nextIdx = index + dir;
+            if (index < 0 || index >= targetArr.length || nextIdx < 0 || nextIdx >= targetArr.length) return;
+
+            isMutatingItem = true;
+            try {
+                triggerVibration(14);
+                const temp = targetArr[index];
+                targetArr[index] = targetArr[nextIdx];
+                targetArr[nextIdx] = temp;
+
+                if (type === 'barang') {
+                    renderPreviews(currentFotoBarang, previewFotoBarang, 'barang');
+                } else {
+                    renderPreviews(currentFotoArea, previewFotoArea, 'area');
+                }
+                saveDraft();
+            } finally {
+                isMutatingItem = false;
+            }
         }
 
         function deletePhotoByIndex(type, index) {
@@ -2867,6 +3243,7 @@
                     saveDraft();
                 } else if (type === 'area' && index >= 0 && index < currentFotoArea.length) {
                     currentFotoArea.splice(index, 1);
+                    if (currentFotoArea.length === 0) setInheritedBadge(false);
                     renderPreviews(currentFotoArea, previewFotoArea, 'area');
                     updatePhotoCounters();
                     updateProgressIndicator();
@@ -2878,8 +3255,18 @@
         }
 
         function handlePreviewContainerClick(e) {
+            const moveBtn = e.target.closest('.btn-order-img');
+            if (moveBtn) {
+                e.stopPropagation();
+                const type = moveBtn.getAttribute('data-move-type');
+                const index = parseInt(moveBtn.getAttribute('data-move-index'), 10);
+                const dir = parseInt(moveBtn.getAttribute('data-move-dir'), 10);
+                movePhotoByIndex(type, index, dir);
+                return;
+            }
             const delBtn = e.target.closest('.btn-delete-img');
             if (delBtn) {
+                e.stopPropagation();
                 const type = delBtn.getAttribute('data-photo-type');
                 const index = parseInt(delBtn.getAttribute('data-photo-index'), 10);
                 deletePhotoByIndex(type, index);
@@ -2889,7 +3276,7 @@
             if (card) {
                 const type = card.getAttribute('data-zoom-type');
                 const index = parseInt(card.getAttribute('data-zoom-index'), 10);
-                openLightbox(type, index);
+                openDraftLightbox(type, index);
             }
         }
         previewFotoBarang.addEventListener('click', handlePreviewContainerClick);
@@ -2917,12 +3304,15 @@
         function collectDraft() {
             if (!currentRequestId) currentRequestId = generateRequestId();
             return {
-                version: 5,
+                version: 6,
                 requestId: currentRequestId,
                 savedAt: new Date().toISOString(),
                 nama: namaInput.value,
                 grup: grupSelect.value,
                 dept: deptInput.value,
+                recentMesin: recentMesinList,
+                recentBarang: recentBarangList,
+                isAreaInherited: isAreaInherited,
                 items: listBarangRequest,
                 current: {
                     namaBarang: barangInput.value,
@@ -3006,6 +3396,10 @@
                 if (draft.nama) namaInput.value = draft.nama;
                 if (draft.grup) grupSelect.value = draft.grup;
                 if (draft.dept) deptInput.value = draft.dept;
+                if (Array.isArray(draft.recentMesin)) recentMesinList = draft.recentMesin.slice(0, 4);
+                if (Array.isArray(draft.recentBarang)) recentBarangList = draft.recentBarang.slice(0, 4);
+                renderRecentChips();
+
                 if (Array.isArray(draft.items)) {
                     const fallbackDate = formatDisplayDate(draft.savedAt || new Date());
                     listBarangRequest = draft.items
@@ -3034,6 +3428,7 @@
                     mesinInput.value = c.mesin || '';
                     currentFotoBarang = Array.isArray(c.fotoBarang) ? c.fotoBarang : [];
                     currentFotoArea = Array.isArray(c.fotoArea) ? c.fotoArea : [];
+                    setInheritedBadge(!!draft.isAreaInherited && currentFotoArea.length > 0);
                     editingIndex = Number.isInteger(c.editingIndex) && c.editingIndex >= 0 && c.editingIndex < listBarangRequest.length ? c.editingIndex : -1;
                     
                     renderPreviews(currentFotoBarang, previewFotoBarang, 'barang');
@@ -3136,6 +3531,11 @@
                     if (urg !== historyUrgencyFilter) return false;
                 }
 
+                if (historyGroupValue !== 'ALL') {
+                    const grp = String(item.grup || '').trim().toLowerCase();
+                    if (grp !== historyGroupValue.toLowerCase()) return false;
+                }
+
                 if (terms.length === 0) return true;
 
                 const searchableText = [
@@ -3158,7 +3558,7 @@
                 return terms.every(term => searchableText.includes(term));
             });
 
-            const hasFilter = terms.length > 0 || historyUrgencyFilter !== 'ALL';
+            const hasFilter = terms.length > 0 || historyUrgencyFilter !== 'ALL' || historyGroupValue !== 'ALL';
             updateHistorySummary(historyDataList.length, filteredHistoryList.length, hasFilter);
             historyCurrentPage = 1;
             renderHistoryTable(filteredHistoryList, animateRows);
@@ -3170,6 +3570,14 @@
                 searchHistoryInput.value = '';
                 applyHistoryFilter(false);
                 searchHistoryInput.focus();
+            });
+        }
+
+        if (historyGroupFilter) {
+            historyGroupFilter.addEventListener('change', () => {
+                triggerVibration(12);
+                historyGroupValue = historyGroupFilter.value || 'ALL';
+                applyHistoryFilter(true);
             });
         }
 
@@ -3300,8 +3708,8 @@
                 const parsedFotoBarang = parseAttachmentList(item.fotoBarang);
                 const parsedFotoArea = parseAttachmentList(item.fotoArea);
 
-                const fotoBarangHtml = renderAttachmentLinks(parsedFotoBarang, 'Foto', 'var(--block-indigo)');
-                const fotoAreaHtml = renderAttachmentLinks(parsedFotoArea, 'Area', 'var(--block-mint)');
+                const fotoBarangHtml = renderAttachmentButtons(parsedFotoBarang, 'Foto', 'var(--block-indigo)', realIdx, 'barang');
+                const fotoAreaHtml = renderAttachmentButtons(parsedFotoArea, 'Area', 'var(--block-mint)', realIdx, 'area');
 
                 const metaParts = [item.grup, item.timestamp].filter(v => v !== undefined && v !== null && String(v).trim() !== '');
                 const detailParts = [
@@ -3339,6 +3747,17 @@
         }
 
         document.getElementById('historyTableBody').addEventListener('click', (e) => {
+            const previewBtn = e.target.closest('.lampiran-btn-link');
+            if (previewBtn) {
+                const histIdx = parseInt(previewBtn.getAttribute('data-hist-preview'), 10);
+                const kindKey = previewBtn.getAttribute('data-hist-kind');
+                const photoIdx = parseInt(previewBtn.getAttribute('data-hist-photo-idx'), 10);
+                if (!isNaN(histIdx) && !isNaN(photoIdx)) {
+                    openHistoryLightbox(histIdx, kindKey, photoIdx);
+                }
+                return;
+            }
+
             const reuseBtn = e.target.closest('.btn-reuse');
             if (!reuseBtn) return;
             const idx = parseInt(reuseBtn.getAttribute('data-hist-index'), 10);
@@ -3505,6 +3924,7 @@
             previewFotoArea.innerHTML = '';
             currentFotoBarang = [];
             currentFotoArea = [];
+            setInheritedBadge(false);
             
             editingIndex = -1;
             syncEditModeUI();
@@ -3513,6 +3933,8 @@
         }
 
         function commitItemToCart(itemData) {
+            recordRecentUsage(itemData.mesin, itemData);
+
             if (editingIndex >= 0 && editingIndex < listBarangRequest.length) {
                 listBarangRequest[editingIndex] = itemData;
                 lastAnimatedRowIndex = editingIndex;
@@ -3788,6 +4210,7 @@
                 return;
             }
 
+            const hasActiveFilter = (filterCartInput && filterCartInput.value.trim() !== '') || cartUrgencyFilter !== 'ALL';
             const totalPages = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
             if (cartCurrentPage > totalPages) cartCurrentPage = totalPages;
             const startIdx = (cartCurrentPage - 1) * PAGE_SIZE;
@@ -3800,6 +4223,8 @@
                 }
                 const isUrgent = item.urgensi === 'Urgent';
                 const itemDateText = item.tanggalInput || formatDisplayDate(new Date());
+                const canMoveUp = !hasActiveFilter && realIndex > 0;
+                const canMoveDown = !hasActiveFilter && realIndex < listBarangRequest.length - 1;
 
                 tr.innerHTML = `
                     <td style="font-weight:800; color: var(--ink-primary);">
@@ -3813,8 +4238,11 @@
                     <td><span class="urgency-badge ${isUrgent ? 'urgency-urgent' : 'urgency-normal'}">${escapeHtml(item.urgensi)}</span></td>
                     <td style="text-align: center;">
                         <div class="action-btns">
+                            <button type="button" class="btn-action btn-move" data-action="move-up" data-index="${realIndex}" ${isSubmitting || !canMoveUp ? 'disabled' : ''} title="Naikkan urutan" aria-label="Naikkan urutan item ${realIndex + 1}">▲</button>
+                            <button type="button" class="btn-action btn-move" data-action="move-down" data-index="${realIndex}" ${isSubmitting || !canMoveDown ? 'disabled' : ''} title="Turunkan urutan" aria-label="Turunkan urutan item ${realIndex + 1}">▼</button>
                             <button type="button" class="btn-action btn-edit" data-action="edit" data-index="${realIndex}" ${isSubmitting ? 'disabled' : ''} aria-label="Edit ${escapeHtml(item.namaBarang)}" title="Edit barang">✏️</button>
                             <button type="button" class="btn-action btn-clone" data-action="clone" data-index="${realIndex}" ${isSubmitting ? 'disabled' : ''} aria-label="Gunakan mesin & foto area dari ${escapeHtml(item.namaBarang)}" title="Buat item baru dengan Mesin & Foto Area yang sama">📑</button>
+                            <button type="button" class="btn-action btn-dup" data-action="duplicate" data-index="${realIndex}" ${isSubmitting || listBarangRequest.length >= MAX_ITEMS ? 'disabled' : ''} aria-label="Duplikat seluruh item ${escapeHtml(item.namaBarang)}" title="Duplikat item penuh (termasuk foto barang)">📋</button>
                             <button type="button" class="btn-action btn-delete" data-action="delete" data-index="${realIndex}" ${isSubmitting ? 'disabled' : ''} aria-label="Hapus ${escapeHtml(item.namaBarang)}" title="Hapus barang">❌</button>
                         </div>
                     </td>
@@ -3827,6 +4255,59 @@
                 cartCurrentPage = newPage;
                 renderTable();
             });
+        }
+
+        function moveCartItem(index, dir) {
+            if (isMutatingItem || isSubmitting) return;
+            const targetIdx = index + dir;
+            if (index < 0 || index >= listBarangRequest.length || targetIdx < 0 || targetIdx >= listBarangRequest.length) return;
+
+            isMutatingItem = true;
+            try {
+                triggerVibration(14);
+                const temp = listBarangRequest[index];
+                listBarangRequest[index] = listBarangRequest[targetIdx];
+                listBarangRequest[targetIdx] = temp;
+
+                if (editingIndex === index) editingIndex = targetIdx;
+                else if (editingIndex === targetIdx) editingIndex = index;
+
+                lastAnimatedRowIndex = targetIdx;
+                cartCurrentPage = Math.floor(targetIdx / PAGE_SIZE) + 1;
+                renderTable();
+                syncEditModeUI();
+                saveDraft();
+            } finally {
+                isMutatingItem = false;
+            }
+        }
+
+        function duplicateFullItem(index) {
+            if (isMutatingItem || isSubmitting || index < 0 || index >= listBarangRequest.length) return;
+            if (listBarangRequest.length >= MAX_ITEMS) {
+                showToast('warning', 'Batas Maksimal', `Maksimal permintaan per PR adalah ${MAX_ITEMS} barang.`);
+                return;
+            }
+
+            isMutatingItem = true;
+            try {
+                triggerVibration(20);
+                const src = listBarangRequest[index];
+                const cloned = {
+                    ...src,
+                    tanggalInput: formatDisplayDate(new Date()),
+                    fotoBarang: (src.fotoBarang || []).map(f => ({ ...f })),
+                    fotoArea: (src.fotoArea || []).map(f => ({ ...f }))
+                };
+                listBarangRequest.push(cloned);
+                lastAnimatedRowIndex = listBarangRequest.length - 1;
+                cartCurrentPage = Math.ceil(listBarangRequest.length / PAGE_SIZE);
+                renderTable();
+                saveDraft();
+                showToast('success', 'Item Diduplikat', `"${escapeHtml(src.namaBarang)}" ditambahkan sebagai baris baru.`);
+            } finally {
+                isMutatingItem = false;
+            }
         }
 
         function startEditItem(index) {
@@ -3853,6 +4334,7 @@
 
                 currentFotoBarang = [...item.fotoBarang];
                 currentFotoArea = [...item.fotoArea];
+                setInheritedBadge(false);
                 renderPreviews(currentFotoBarang, previewFotoBarang, 'barang');
                 renderPreviews(currentFotoArea, previewFotoArea, 'area');
 
@@ -3883,6 +4365,7 @@
                 mesinInput.value = sourceItem.mesin || '';
                 urgensiSelect.value = sourceItem.urgensi || 'Normal';
                 currentFotoArea = [...(sourceItem.fotoArea || [])];
+                setInheritedBadge(currentFotoArea.length > 0);
                 renderPreviews(currentFotoArea, previewFotoArea, 'area');
                 updatePhotoCounters();
                 updateProgressIndicator();
@@ -3936,10 +4419,16 @@
             const index = parseInt(btn.getAttribute('data-index'), 10);
             if (isNaN(index)) return;
 
-            if (action === 'edit') {
+            if (action === 'move-up') {
+                moveCartItem(index, -1);
+            } else if (action === 'move-down') {
+                moveCartItem(index, 1);
+            } else if (action === 'edit') {
                 startEditItem(index);
             } else if (action === 'clone') {
                 cloneAreaToNewItem(index);
+            } else if (action === 'duplicate') {
+                duplicateFullItem(index);
             } else if (action === 'delete') {
                 confirmDeleteItem(index);
             }
@@ -4052,7 +4541,6 @@
             }
         }
 
-        /* SUBMIT REQUEST PR DENGAN CHUNKED UPLOAD (PER 5 ITEM) & PROGRESS REAL 0-100% */
         submitBtn.addEventListener('click', async function () {
             if (isSubmitting || isProcessingBatch) return;
 
@@ -4107,9 +4595,15 @@
             const savedDept = deptInput.value;
 
             let sentItemsCount = 0;
+            let stoppedByUser = false;
 
             try {
                 for (let bIdx = 0; bIdx < chunks.length; bIdx++) {
+                    if (cancelRemainingRequested) {
+                        stoppedByUser = true;
+                        break;
+                    }
+
                     const batchNumber = bIdx + 1;
                     const rawBatch = chunks[bIdx];
 
@@ -4152,6 +4646,15 @@
                     listBarangRequest = listBarangRequest.slice(rawBatch.length);
                     renderTable();
                     await writeDraftDB(collectDraft());
+                }
+
+                if (stoppedByUser) {
+                    finishUploadLoader(false, `Dihentikan (${sentItemsCount}/${totalItems} tersimpan)`, sentItemsCount, totalItems);
+                    hideLoaderOverlay(500);
+                    setSubmitNote(`Pengiriman dihentikan. ${sentItemsCount} item tersimpan; sisa ${listBarangRequest.length} item tetap ada di daftar.`, 'error');
+                    showToast('warning', 'Pengiriman Dihentikan', `${sentItemsCount} item sudah terkirim. Sisa ${listBarangRequest.length} item tetap tersimpan di daftar.`);
+                    if (sentItemsCount > 0) loadHistoryData(false);
+                    return;
                 }
 
                 finishUploadLoader(true, 'Selesai — 100% tersimpan!', totalItems, totalItems);
@@ -4198,6 +4701,7 @@
                     showModalDialog('error', 'Gagal Mengirim Request', msg, 'Tutup');
                 }, 600);
             } finally {
+                cancelRemainingRequested = false;
                 setFormLockedForSubmit(false);
                 renderTable();
                 submitBtn.textContent = "🚀 Kirim Request PR";
