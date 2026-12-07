@@ -3607,7 +3607,6 @@
                 fotoArea: [...currentFotoArea]
             };
 
-            // Deteksi dobel barang + mesin di daftar Blok 3
             const normBarang = namaBarang.toLowerCase();
             const normKode = kodeBarang.toLowerCase();
             const normMesin = mesin.toLowerCase();
@@ -4089,7 +4088,6 @@
                 0
             );
 
-            // Pecah menjadi chunks maksimal CHUNK_SIZE (5 item)
             const chunks = [];
             for (let i = 0; i < totalItems; i += CHUNK_SIZE) {
                 chunks.push(listBarangRequest.slice(i, i + CHUNK_SIZE));
@@ -4151,7 +4149,6 @@
                         `${sentItemsCount} / ${totalItems} item tersimpan`
                     );
 
-                    // Hapus item yang sudah sukses terkirim dari daftar & simpan draft agar aman jika batch berikutnya gagal
                     listBarangRequest = listBarangRequest.slice(rawBatch.length);
                     renderTable();
                     await writeDraftDB(collectDraft());
