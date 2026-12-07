@@ -120,7 +120,6 @@
             --loader-bg: rgba(11, 18, 32, 0.92);
         }
 
-        /* FIX BUG: Universal Selector diperbaiki dari "-" menjadi "*" */
         * { 
             box-sizing: border-box; 
             margin: 0; 
@@ -262,7 +261,6 @@
             transition: background-color 0.25s ease, border-color 0.25s ease;
         }
 
-        /* Aksesoris sudut blok modular */
         .container::before {
             content: "";
             position: absolute;
@@ -357,7 +355,7 @@
             font-weight: 600; 
         }
 
-        /* Progress Block Stepper (Kesiapan Modul Request) */
+        /* Progress Block Stepper */
         .progress-block-card {
             background: var(--tile-sub);
             border: 2px solid var(--tile-border);
@@ -661,6 +659,18 @@
         .btn-upload-option:active { 
             transform: translateY(3px) scale(0.98); 
             box-shadow: inset 0 1px 0 var(--tile-bevel), 0 1px 0 var(--tile-shadow);
+        }
+
+        .btn-upload-option.is-processing {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .upload-hint-text {
+            margin-top: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--ink-muted);
         }
 
         .photo-counter-pill {
@@ -1544,15 +1554,16 @@
                             <span class="photo-counter-pill" id="fotoBarangCount">0 / 3 Foto</span>
                         </label>
                         <div class="upload-options-group">
-                            <div class="btn-upload-option cam-indigo">
+                            <div class="btn-upload-option cam-indigo" id="btnWrapBarangCam">
                                 📷 Ambil Foto Kamera
                                 <input type="file" id="fotoBarangCam" accept="image/*" capture="environment" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
                             </div>
-                            <div class="btn-upload-option">
-                                🖼️ Pilih dari Galeri
-                                <input type="file" id="fotoBarangGal" accept="image/*" multiple style="position:absolute;inset:0;opacity:0;cursor:pointer;">
+                            <div class="btn-upload-option" id="btnWrapBarangGal">
+                                🖼️ Pilih Galeri / File (Multi)
+                                <input type="file" id="fotoBarangGal" accept="image/*,.heic,.heif,.webp,.avif" multiple style="position:absolute;inset:0;opacity:0;cursor:pointer;">
                             </div>
                         </div>
+                        <div class="upload-hint-text">Bisa pilih sekaligus beberapa foto dari galeri atau file manager hingga total 3 foto.</div>
                         <div id="previewFotoBarang" class="image-preview-container"></div>
                     </div>
 
@@ -1563,15 +1574,16 @@
                             <span class="photo-counter-pill" id="fotoAreaCount">0 / 1-5 Foto</span>
                         </label>
                         <div class="upload-options-group">
-                            <div class="btn-upload-option cam-mint">
+                            <div class="btn-upload-option cam-mint" id="btnWrapAreaCam">
                                 📷 Ambil Foto Kamera
                                 <input type="file" id="fotoAreaCam" accept="image/*" capture="environment" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
                             </div>
-                            <div class="btn-upload-option">
-                                🖼️ Pilih dari Galeri
-                                <input type="file" id="fotoAreaGal" accept="image/*" multiple style="position:absolute;inset:0;opacity:0;cursor:pointer;">
+                            <div class="btn-upload-option" id="btnWrapAreaGal">
+                                🖼️ Pilih Galeri / File (Multi)
+                                <input type="file" id="fotoAreaGal" accept="image/*,.heic,.heif,.webp,.avif" multiple style="position:absolute;inset:0;opacity:0;cursor:pointer;">
                             </div>
                         </div>
+                        <div class="upload-hint-text">Bisa pilih sekaligus 1 sampai 5 foto dari galeri atau file manager.</div>
                         <div id="previewFotoArea" class="image-preview-container"></div>
                     </div>
                     
@@ -1760,11 +1772,13 @@
         const fotoBarangGal = document.getElementById('fotoBarangGal');
         const previewFotoBarang = document.getElementById('previewFotoBarang');
         const fotoBarangCount = document.getElementById('fotoBarangCount');
+        const btnWrapBarangGal = document.getElementById('btnWrapBarangGal');
 
         const fotoAreaCam = document.getElementById('fotoAreaCam');
         const fotoAreaGal = document.getElementById('fotoAreaGal');
         const previewFotoArea = document.getElementById('previewFotoArea');
         const fotoAreaCount = document.getElementById('fotoAreaCount');
+        const btnWrapAreaGal = document.getElementById('btnWrapAreaGal');
         
         const suggestionsBox = document.getElementById('suggestions');
         const form = document.getElementById('prForm');
@@ -1848,6 +1862,7 @@
         let isDraftLoaded = false;
         let isSubmitting = false;
         let isMutatingItem = false;
+        let isProcessingBatch = false;
         let isLoadingHistory = false;
         let currentRequestId = null;
         let lastAnimatedRowIndex = -1;
@@ -2285,6 +2300,13 @@
             return null;
         }
 
+        function isSupportedImageFile(file) {
+            if (!file) return false;
+            if (file.type && file.type.startsWith('image/')) return true;
+            const name = (file.name || '').toLowerCase();
+            return /\.(jpe?g|png|gif|webp|bmp|heic|heif|avif|tiff?)$/i.test(name);
+        }
+
         /* KOMPRESI GAMBAR */
         async function compressAndConvertFile(file, maxWidth = 720, quality = 0.5) {
             const rawBuffer = await file.arrayBuffer();
@@ -2308,6 +2330,8 @@
                         canvas.width = width;
                         canvas.height = height;
                         const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, width, height);
                         ctx.drawImage(img, 0, 0, width, height);
 
                         const dataUrl = canvas.toDataURL('image/jpeg', quality);
@@ -2318,8 +2342,9 @@
                         canvas.width = 0;
                         canvas.height = 0;
 
+                        const safeBaseName = (file.name || 'foto').replace(/\.[^/.]+$/, "");
                         resolve({
-                            name: file.name.replace(/\.[^/.]+$/, ".jpg"),
+                            name: `${safeBaseName}.jpg`,
                             mimeType: 'image/jpeg',
                             data: base64Clean,
                             rawHash: rawHash,
@@ -2338,40 +2363,65 @@
             });
         }
 
-        /* VALIDASI FOTO */
-        async function handleImageFiles(files, targetArray, maxLimit, previewContainer, typeName) {
-            if (files.length === 0) return;
+        /* VALIDASI & PEMROSESAN BATCH FOTO (GALERI / FILE MULTI) */
+        async function handleImageFiles(files, targetArray, maxLimit, previewContainer, typeName, wrapperEl = null) {
+            if (!files || files.length === 0 || isProcessingBatch) return;
 
-            if (targetArray.length + files.length > maxLimit) {
-                showToast('warning', `Batas Foto ${typeName}`, `Maksimal foto ${typeName.toLowerCase()} adalah ${maxLimit} foto. Saat ini sudah ada ${targetArray.length} foto.`);
+            const validFiles = files.filter(isSupportedImageFile);
+            const invalidFileCount = files.length - validFiles.length;
+
+            if (validFiles.length === 0) {
+                showToast('warning', 'Format Tidak Didukung', 'Pilih file gambar dari galeri atau file manager (JPG, PNG, WebP, dll.).');
                 return;
             }
+
+            const remainingSlots = maxLimit - targetArray.length;
+            if (remainingSlots <= 0) {
+                showToast('warning', `Batas Foto ${typeName}`, `Maksimal foto ${typeName.toLowerCase()} adalah ${maxLimit} foto.`);
+                return;
+            }
+
+            let filesToProcess = validFiles;
+            let trimmedCount = 0;
+            if (validFiles.length > remainingSlots) {
+                trimmedCount = validFiles.length - remainingSlots;
+                filesToProcess = validFiles.slice(0, remainingSlots);
+            }
+
+            isProcessingBatch = true;
+            if (wrapperEl) wrapperEl.classList.add('is-processing');
 
             try {
                 const newConverted = [];
                 let duplicateCount = 0;
+                let failedCount = 0;
                 let conflictKind = null;
 
-                for (const f of files) {
-                    const compressed = await compressAndConvertFile(f);
-                    
-                    const isDupInBatch = newConverted.some(
-                        item => item.rawHash === compressed.rawHash || item.hash === compressed.hash
-                    );
-                    const existingConflict = checkPhotoConflict(compressed.rawHash, compressed.hash, typeName);
+                for (const f of filesToProcess) {
+                    try {
+                        const compressed = await compressAndConvertFile(f);
+                        
+                        const isDupInBatch = newConverted.some(
+                            item => item.rawHash === compressed.rawHash || item.hash === compressed.hash
+                        );
+                        const existingConflict = checkPhotoConflict(compressed.rawHash, compressed.hash, typeName);
 
-                    if (isDupInBatch) {
-                        duplicateCount++;
-                        conflictKind = conflictKind || (typeName === 'Barang' ? 'same_barang' : 'same_area');
-                        continue;
-                    }
-                    if (existingConflict) {
-                        duplicateCount++;
-                        conflictKind = conflictKind || existingConflict;
-                        continue;
-                    }
+                        if (isDupInBatch) {
+                            duplicateCount++;
+                            conflictKind = conflictKind || (typeName === 'Barang' ? 'same_barang' : 'same_area');
+                            continue;
+                        }
+                        if (existingConflict) {
+                            duplicateCount++;
+                            conflictKind = conflictKind || existingConflict;
+                            continue;
+                        }
 
-                    newConverted.push(compressed);
+                        newConverted.push(compressed);
+                    } catch (fileErr) {
+                        console.warn('Gagal memproses salah satu file:', f.name, fileErr);
+                        failedCount++;
+                    }
                 }
 
                 if (newConverted.length > 0) {
@@ -2385,54 +2435,68 @@
                     updatePhotoCounters();
                     updateProgressIndicator();
                     saveDraft();
+                    showToast('success', `Foto ${typeName} Ditambahkan`, `${newConverted.length} file berhasil diproses dan ditambahkan.`);
+                }
+
+                const notices = [];
+                if (invalidFileCount > 0) notices.push(`${invalidFileCount} file bukan gambar diabaikan`);
+                if (trimmedCount > 0) notices.push(`${trimmedCount} file berlebih dilewati (batas maks ${maxLimit} foto)`);
+                if (failedCount > 0) notices.push(`${failedCount} file gagal dibaca/dikonversi`);
+
+                if (notices.length > 0) {
+                    showToast('info', 'Catatan Pilihan File', notices.join(' • '), 4200);
                 }
 
                 if (duplicateCount > 0) {
                     let reasonMsg = '';
                     if (typeName === 'Barang') {
                         if (conflictKind === 'same_area') {
-                            reasonMsg = `${duplicateCount} foto barang ditolak karena foto tersebut sama dengan Foto Area yang sudah dipilih.`;
+                            reasonMsg = `${duplicateCount} foto barang ditolak karena sama dengan Foto Area yang sudah dipilih.`;
                         } else if (conflictKind === 'other_item') {
                             reasonMsg = `${duplicateCount} foto barang ditolak karena sudah dipakai pada barang lain di daftar PR ini.`;
                         } else {
-                            reasonMsg = `${duplicateCount} foto barang ditolak karena duplikat. Setiap foto barang wajib berbeda satu sama lain.`;
+                            reasonMsg = `${duplicateCount} foto barang ditolak karena duplikat. Setiap foto barang wajib berbeda.`;
                         }
                     } else {
                         if (conflictKind === 'same_barang') {
-                            reasonMsg = `${duplicateCount} foto area ditolak karena foto tersebut sudah dipakai sebagai Foto Barang pada item ini.`;
+                            reasonMsg = `${duplicateCount} foto area ditolak karena sama dengan Foto Barang pada item ini.`;
                         } else {
-                            reasonMsg = `${duplicateCount} foto area ditolak karena sudah dilampirkan pada area barang ini. (Catatan: Foto area yang sama tetap boleh dipakai ulang untuk barang yang berbeda).`;
+                            reasonMsg = `${duplicateCount} foto area ditolak karena sudah ada pada area barang ini. (Foto area yang sama tetap boleh dipakai untuk barang lain).`;
                         }
                     }
 
                     showToast('warning', 'Foto Duplikat Ditolak', reasonMsg, 4600);
                 }
-            } catch (err) {
-                console.error("Image compress error:", err);
-                showToast('error', 'Gagal Memproses Foto', 'Ukuran foto terlalu besar atau format tidak didukung.');
+            } finally {
+                isProcessingBatch = false;
+                if (wrapperEl) wrapperEl.classList.remove('is-processing');
             }
         }
 
         fotoBarangCam.addEventListener('change', (e) => {
             triggerVibration(20);
-            handleImageFiles(Array.from(e.target.files), currentFotoBarang, 3, previewFotoBarang, 'Barang');
+            const selected = Array.from(e.target.files || []);
             e.target.value = '';
+            handleImageFiles(selected, currentFotoBarang, 3, previewFotoBarang, 'Barang');
         });
         fotoBarangGal.addEventListener('change', (e) => {
             triggerVibration(20);
-            handleImageFiles(Array.from(e.target.files), currentFotoBarang, 3, previewFotoBarang, 'Barang');
+            const selected = Array.from(e.target.files || []);
             e.target.value = '';
+            handleImageFiles(selected, currentFotoBarang, 3, previewFotoBarang, 'Barang', btnWrapBarangGal);
         });
 
         fotoAreaCam.addEventListener('change', (e) => {
             triggerVibration(20);
-            handleImageFiles(Array.from(e.target.files), currentFotoArea, 5, previewFotoArea, 'Area');
+            const selected = Array.from(e.target.files || []);
             e.target.value = '';
+            handleImageFiles(selected, currentFotoArea, 5, previewFotoArea, 'Area');
         });
         fotoAreaGal.addEventListener('change', (e) => {
             triggerVibration(20);
-            handleImageFiles(Array.from(e.target.files), currentFotoArea, 5, previewFotoArea, 'Area');
+            const selected = Array.from(e.target.files || []);
             e.target.value = '';
+            handleImageFiles(selected, currentFotoArea, 5, previewFotoArea, 'Area', btnWrapAreaGal);
         });
 
         function renderPreviews(base64Arr, container, type) {
