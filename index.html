@@ -12,48 +12,53 @@
 
     <style>
         /* =========================================================
-           SOFT EYE-COMFORT GRADIENT & PUZZLE BOARD DESIGN SYSTEM
-           Gradasi Biru - Perak - Navy Lembut + Background Desktop
+           MODULAR BLOCK SYSTEM — SOFT BLUE / SILVER / NAVY
+           Balok 3D Ber-Bevel + Grid Presisi + Kenyamanan Mata
            ========================================================= */
         :root {
             --bg-gradient: linear-gradient(135deg, #dbeafe 0%, #e2e8f0 48%, #cbd5e1 100%);
-            --bg-grid: rgba(30, 58, 138, 0.05);
+            --bg-grid: rgba(30, 58, 138, 0.055);
             --tile-surface: #f8fafc;
             --tile-sub: #eef2f7;
             --tile-input: #ffffff;
             --tile-border: #cbd5e1;
-            --tile-shadow: #b0becf;
+            --tile-shadow: #9fb0c5;
+            --tile-bevel: rgba(255, 255, 255, 0.85);
 
             --ink-primary: #0f172a;
             --ink-secondary: #475569;
             --ink-muted: #78889c;
 
-            /* Blok Warna Soft Low-Glare */
+            /* Palet Blok Fungsional Soft Low-Glare */
             --block-indigo: #3b66c4;
             --block-indigo-dark: #1e3a8a;
+            --block-indigo-light: #5a82d8;
             --block-indigo-soft: #e0e8fa;
 
             --block-mint: #1f8f7e;
             --block-mint-dark: #14695c;
+            --block-mint-light: #35a896;
             --block-mint-soft: #def3ef;
 
             --block-amber: #c78222;
             --block-amber-dark: #9a5f10;
+            --block-amber-light: #dc9938;
             --block-amber-soft: #faeed8;
 
             --block-coral: #c44b5e;
             --block-coral-dark: #9b3344;
+            --block-coral-light: #d96376;
             --block-coral-soft: #fae4e8;
 
             --block-sky: #257eb3;
             --block-sky-dark: #185c85;
+            --block-sky-light: #3e96cb;
             --block-sky-soft: #ddeefa;
 
             --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
             --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Reset & Base Styling */
         * { 
             box-sizing: border-box; 
             margin: 0; 
@@ -75,12 +80,12 @@
             justify-content: center; 
             align-items: center; 
             min-height: 100vh; 
-            padding: 36px 16px 76px; 
+            padding: 40px 16px 80px; 
             color: var(--ink-primary);
             background-color: #dbeafe;
             background-image: 
-                radial-gradient(circle at 14% 16%, rgba(59, 102, 196, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 86% 84%, rgba(30, 58, 138, 0.12) 0%, transparent 48%),
+                radial-gradient(circle at 12% 14%, rgba(59, 102, 196, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 88% 86%, rgba(31, 143, 126, 0.12) 0%, transparent 48%),
                 linear-gradient(var(--bg-grid) 1px, transparent 1px),
                 linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px),
                 linear-gradient(135deg, rgba(219, 234, 254, 0.88), rgba(226, 232, 240, 0.90), rgba(191, 219, 254, 0.88)),
@@ -100,18 +105,18 @@
             z-index: 9998;
             display: flex;
             gap: 10px;
-            animation: floatIn 0.5s var(--ease-spring) 0.15s both;
+            animation: blockRise 0.45s var(--ease-spring) 0.15s both;
         }
 
-        @keyframes floatIn {
-            from { opacity: 0; transform: translateY(18px) scale(0.92); }
+        @keyframes blockRise {
+            from { opacity: 0; transform: translateY(16px) scale(0.94); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .control-btn {
             background: var(--tile-surface);
             border: 2px solid var(--tile-border);
-            box-shadow: 0 4px 0 var(--tile-shadow), 0 8px 20px rgba(30, 58, 138, 0.1);
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 5px 0 var(--tile-shadow), 0 10px 20px rgba(30, 58, 138, 0.12);
             padding: 10px 16px;
             border-radius: 16px;
             display: flex;
@@ -122,17 +127,17 @@
             font-weight: 800;
             color: var(--ink-primary);
             cursor: pointer;
-            transition: transform 0.18s var(--ease-spring), box-shadow 0.18s var(--ease-smooth), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+            transition: transform 0.18s var(--ease-spring), box-shadow 0.18s var(--ease-smooth), background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
         }
 
         .control-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 0 var(--tile-shadow), 0 12px 24px rgba(30, 58, 138, 0.14);
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 7px 0 var(--tile-shadow), 0 14px 24px rgba(30, 58, 138, 0.16);
         }
 
         .control-btn:active { 
-            transform: translateY(3px) scale(0.98); 
-            box-shadow: 0 1px 0 var(--tile-shadow);
+            transform: translateY(4px) scale(0.98); 
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 1px 0 var(--tile-shadow);
         }
 
         /* Custom Toast Container */
@@ -144,17 +149,17 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            max-width: min(380px, calc(100vw - 36px));
+            max-width: min(390px, calc(100vw - 36px));
             pointer-events: none;
         }
 
         .toast-item {
             background: var(--tile-surface);
             border: 2px solid var(--tile-border);
-            border-left: 6px solid var(--block-indigo);
+            border-left: 7px solid var(--block-indigo);
             border-radius: 16px;
             padding: 12px 16px;
-            box-shadow: 0 5px 0 var(--tile-shadow), 0 14px 28px rgba(15, 23, 42, 0.14);
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 5px 0 var(--tile-shadow), 0 14px 28px rgba(15, 23, 42, 0.14);
             display: flex;
             align-items: flex-start;
             gap: 10px;
@@ -164,90 +169,71 @@
             transition: opacity 0.25s var(--ease-smooth), transform 0.32s var(--ease-spring);
         }
 
-        .toast-item.show {
-            opacity: 1;
-            transform: translateX(0) scale(1);
-        }
-
-        .toast-item.hide {
-            opacity: 0;
-            transform: translateX(24px) scale(0.95);
-        }
-
+        .toast-item.show { opacity: 1; transform: translateX(0) scale(1); }
+        .toast-item.hide { opacity: 0; transform: translateX(24px) scale(0.95); }
         .toast-item.success { border-left-color: var(--block-mint); }
         .toast-item.error { border-left-color: var(--block-coral); }
         .toast-item.warning { border-left-color: var(--block-amber); }
         .toast-item.info { border-left-color: var(--block-indigo); }
 
-        .toast-icon {
-            font-size: 16px;
-            line-height: 1.3;
-            flex-shrink: 0;
-        }
+        .toast-icon { font-size: 16px; line-height: 1.3; flex-shrink: 0; }
+        .toast-body { flex: 1; min-width: 0; }
+        .toast-title { font-family: 'Nunito', sans-serif; font-size: 13.5px; font-weight: 900; color: var(--ink-primary); margin-bottom: 2px; }
+        .toast-msg { font-size: 12.5px; color: var(--ink-secondary); font-weight: 600; line-height: 1.45; word-break: break-word; }
 
-        .toast-body {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .toast-title {
-            font-family: 'Nunito', sans-serif;
-            font-size: 13.5px;
-            font-weight: 900;
-            color: var(--ink-primary);
-            margin-bottom: 2px;
-        }
-
-        .toast-msg {
-            font-size: 12.5px;
-            color: var(--ink-secondary);
-            font-weight: 600;
-            line-height: 1.45;
-            word-break: break-word;
-        }
-
-        /* Main Puzzle Board Container */
+        /* Main Modular Board Container */
         .container { 
             width: 100%; 
-            max-width: 780px; 
+            max-width: 790px; 
             background: var(--tile-surface);
             border: 2px solid var(--tile-border);
             padding: 36px 32px; 
             border-radius: 28px; 
-            box-shadow: 0 7px 0 var(--tile-shadow), 0 24px 48px -14px rgba(30, 58, 138, 0.16);
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 8px 0 var(--tile-shadow), 0 24px 48px -14px rgba(30, 58, 138, 0.16);
             margin: auto;
             display: block;
             position: relative;
-            animation: tileDrop 0.48s var(--ease-smooth) both;
-            transition: box-shadow 0.3s var(--ease-smooth), border-color 0.3s ease;
+            animation: boardSnap 0.45s var(--ease-smooth) both;
         }
 
+        /* Aksesoris sudut blok modular */
         .container::before {
             content: "";
             position: absolute;
-            top: 14px;
-            left: 14px;
-            width: 10px;
-            height: 10px;
-            border-radius: 3px;
+            top: 16px;
+            left: 16px;
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
             background: var(--block-indigo-soft);
             border: 1.5px solid #b8caf2;
+            box-shadow: 0 2px 0 #b8caf2;
         }
         .container::after {
             content: "";
             position: absolute;
-            top: 14px;
-            right: 14px;
-            width: 10px;
-            height: 10px;
-            border-radius: 3px;
+            top: 16px;
+            right: 16px;
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
             background: var(--block-mint-soft);
             border: 1.5px solid #b2e2d8;
+            box-shadow: 0 2px 0 #b2e2d8;
         }
 
-        @keyframes tileDrop {
-            from { opacity: 0; transform: translateY(20px) scale(0.97); }
+        @keyframes boardSnap {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
             to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .header-strip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
         }
 
         .badge-system {
@@ -256,8 +242,8 @@
             gap: 6px;
             background: var(--block-indigo-soft);
             color: var(--block-indigo-dark);
-            border: 1.5px solid #b8caf2;
-            box-shadow: 0 3px 0 #b8caf2;
+            border: 2px solid #b8caf2;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 3px 0 #b8caf2;
             font-family: 'Nunito', sans-serif;
             font-size: 11px;
             font-weight: 900;
@@ -265,10 +251,25 @@
             border-radius: 12px;
             text-transform: uppercase;
             letter-spacing: 0.6px;
-            margin-bottom: 12px;
             transition: transform 0.2s var(--ease-spring);
         }
-        .badge-system:hover { transform: translateY(-1px) scale(1.02); }
+        .badge-system:hover { transform: translateY(-1px); }
+
+        .badge-unit {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--block-mint-soft);
+            color: var(--block-mint-dark);
+            border: 2px solid #b2e2d8;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.8), 0 3px 0 #b2e2d8;
+            font-family: 'Nunito', sans-serif;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 6px 12px;
+            border-radius: 12px;
+            letter-spacing: 0.4px;
+        }
         
         h2 { 
             text-align: center; 
@@ -284,20 +285,109 @@
             text-align: center; 
             color: var(--ink-secondary); 
             font-size: 13px; 
-            margin-bottom: 24px; 
+            margin-bottom: 20px; 
             font-weight: 600; 
+        }
+
+        /* Progress Block Stepper (Kesiapan Modul Request) */
+        .progress-block-card {
+            background: var(--tile-sub);
+            border: 2px solid var(--tile-border);
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 4px 0 var(--tile-shadow);
+            border-radius: 18px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+        }
+
+        .progress-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .progress-label { color: var(--ink-primary); }
+        .progress-pct {
+            background: var(--tile-input);
+            color: var(--block-indigo-dark);
+            border: 1.5px solid #b8caf2;
+            padding: 2px 10px;
+            border-radius: 9px;
+        }
+
+        .progress-track {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .progress-seg {
+            height: 10px;
+            border-radius: 6px;
+            background: #dce3ec;
+            border: 1.5px solid #c2cede;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.2s var(--ease-spring);
+        }
+
+        .progress-seg-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 4px;
+            transition: width 0.35s var(--ease-smooth), background-color 0.25s ease;
+        }
+
+        .progress-seg[data-stage="1"] .progress-seg-fill { background: var(--block-indigo); }
+        .progress-seg[data-stage="2"] .progress-seg-fill { background: var(--block-amber); }
+        .progress-seg[data-stage="3"] .progress-seg-fill { background: var(--block-mint); }
+
+        .progress-caption-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink-secondary);
+        }
+
+        .stage-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .stage-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 3px;
+            background: #b0becf;
+            transition: background-color 0.2s ease, transform 0.2s var(--ease-spring);
+        }
+        .stage-chip.done .stage-dot {
+            background: var(--block-mint);
+            transform: scale(1.15);
+        }
+        .stage-chip.done {
+            color: var(--block-mint-dark);
+            font-weight: 800;
         }
 
         /* TAB NAVIGATION */
         .tab-navigation {
             display: flex;
-            gap: 8px;
+            gap: 10px;
             background: var(--tile-sub);
-            padding: 6px;
+            padding: 7px;
             border-radius: 18px;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
             border: 2px solid var(--tile-border);
-            box-shadow: inset 0 2px 4px rgba(30, 58, 138, 0.05);
+            box-shadow: inset 0 2px 5px rgba(30, 58, 138, 0.06);
         }
 
         .tab-btn {
@@ -326,26 +416,49 @@
 
         .tab-btn.active {
             background: var(--tile-input);
-            color: var(--block-indigo);
+            color: var(--block-indigo-dark);
             border-color: #b8caf2;
-            box-shadow: 0 4px 0 #b8caf2, 0 6px 14px rgba(59, 102, 196, 0.12);
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 4px 0 #b8caf2, 0 6px 14px rgba(59, 102, 196, 0.12);
             transform: translateY(-1px);
         }
 
         .tab-btn:active { transform: translateY(2px) scale(0.98); }
 
-        .tab-content { 
-            display: none; 
-        }
-
+        .tab-content { display: none; }
         .tab-content.active { 
             display: block; 
-            animation: tabSlideIn 0.32s var(--ease-smooth) both;
+            animation: tabBlockIn 0.32s var(--ease-smooth) both;
         }
 
-        @keyframes tabSlideIn {
+        @keyframes tabBlockIn {
             from { opacity: 0; transform: translateY(10px) scale(0.99); }
             to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Section Block Wrapper */
+        .section-block {
+            background: var(--tile-input);
+            border: 2px solid var(--tile-border);
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 4px 0 var(--tile-shadow);
+            border-radius: 20px;
+            padding: 18px 18px 4px;
+            margin-bottom: 20px;
+        }
+
+        .section-block-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 900;
+            color: var(--block-indigo-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px dashed var(--tile-sub);
         }
 
         /* Form Controls */
@@ -372,14 +485,14 @@
             font-size: 14px; 
             color: var(--ink-primary);
             font-weight: 600;
-            box-shadow: inset 0 2px 4px rgba(30, 58, 138, 0.03);
+            box-shadow: inset 0 2px 4px rgba(30, 58, 138, 0.04), 0 2px 0 #d5dde8;
             transition: border-color 0.2s ease, box-shadow 0.2s var(--ease-smooth), transform 0.18s var(--ease-spring), background-color 0.2s ease;
         }
 
         input:focus, textarea:focus, select:focus { 
             background: #ffffff; 
             border-color: var(--block-indigo); 
-            box-shadow: 0 0 0 3px rgba(59, 102, 196, 0.16), 0 3px 0 #b8caf2; 
+            box-shadow: inset 0 1px 2px rgba(30, 58, 138, 0.03), 0 0 0 3px rgba(59, 102, 196, 0.16), 0 4px 0 #b8caf2; 
             outline: none; 
             transform: translateY(-1px);
         }
@@ -388,36 +501,36 @@
             background: var(--tile-sub); 
             color: var(--ink-secondary); 
             border-color: var(--tile-border); 
-            box-shadow: none;
+            box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.03);
             cursor: not-allowed; 
             transform: none !important; 
         }
 
         /* Sub-Tile Panel untuk Area Input Detail Barang */
         .puzzle-sub-panel {
-            background: linear-gradient(180deg, #f1f5f9 0%, #e8eef5 100%);
+            background: linear-gradient(180deg, #f3f6fa 0%, #e7edf5 100%);
             padding: 22px;
             border-radius: 22px;
             border: 2px solid var(--tile-border);
-            box-shadow: 0 5px 0 var(--tile-shadow);
-            margin-bottom: 24px;
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 6px 0 var(--tile-shadow);
+            margin-bottom: 22px;
             position: relative;
             transition: border-color 0.25s ease, box-shadow 0.25s var(--ease-smooth), background-color 0.25s ease, transform 0.22s var(--ease-spring);
         }
 
         .puzzle-sub-panel.editing-pulse {
             border-color: var(--block-amber);
-            background: #fcf8ef;
-            animation: panelPulse 0.55s var(--ease-spring);
+            background: linear-gradient(180deg, #fefaf0 0%, #faeed8 100%);
+            animation: panelSnap 0.55s var(--ease-spring);
         }
 
-        @keyframes panelPulse {
+        @keyframes panelSnap {
             0% { transform: scale(1); }
             45% { transform: scale(1.012); }
             100% { transform: scale(1); }
         }
 
-        /* Custom File Upload Box */
+        /* Upload Block Buttons */
         .upload-options-group {
             display: flex;
             gap: 10px;
@@ -428,9 +541,9 @@
             flex: 1;
             padding: 12px 14px;
             border-radius: 14px;
-            border: 2px dashed #b2c0d1;
+            border: 2px dashed #9fb0c5;
             background: var(--tile-input);
-            box-shadow: 0 3px 0 var(--tile-shadow);
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 4px 0 var(--tile-shadow);
             cursor: pointer;
             text-align: center;
             font-family: 'Nunito', sans-serif;
@@ -451,12 +564,33 @@
             background: var(--block-indigo-soft);
             color: var(--block-indigo-dark);
             transform: translateY(-2px);
-            box-shadow: 0 5px 0 #b8caf2;
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 6px 0 #b8caf2;
         }
 
         .btn-upload-option:active { 
-            transform: translateY(2px) scale(0.98); 
-            box-shadow: 0 1px 0 var(--tile-shadow);
+            transform: translateY(3px) scale(0.98); 
+            box-shadow: inset 0 1px 0 var(--tile-bevel), 0 1px 0 var(--tile-shadow);
+        }
+
+        .photo-counter-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 8px;
+            padding: 2px 9px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 900;
+            background: var(--tile-sub);
+            color: var(--ink-secondary);
+            border: 1.5px solid var(--tile-border);
+            vertical-align: middle;
+        }
+
+        .photo-counter-pill.valid {
+            background: var(--block-mint-soft);
+            color: var(--block-mint-dark);
+            border-color: #b2e2d8;
         }
 
         .image-preview-container {
@@ -466,27 +600,27 @@
             margin-top: 12px;
         }
 
-        /* PREVIEW CARD */
+        /* PREVIEW TILE BLOCK */
         .img-preview-card {
             position: relative;
-            width: 76px;
-            height: 76px;
+            width: 78px;
+            height: 78px;
             border-radius: 16px;
             overflow: visible;
             border: 2px solid var(--tile-border);
-            box-shadow: 0 4px 0 var(--tile-shadow);
-            animation: popTile 0.32s var(--ease-spring) both;
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 5px 0 var(--tile-shadow);
+            animation: popBlock 0.32s var(--ease-spring) both;
             background: var(--tile-input);
             transition: transform 0.18s var(--ease-spring), box-shadow 0.18s var(--ease-smooth);
         }
 
         .img-preview-card:hover {
             transform: translateY(-3px) rotate(1.5deg);
-            box-shadow: 0 7px 0 var(--tile-shadow);
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 8px 0 var(--tile-shadow);
         }
 
-        @keyframes popTile {
-            from { opacity: 0; transform: scale(0.55) rotate(-6deg); }
+        @keyframes popBlock {
+            from { opacity: 0; transform: scale(0.6) rotate(-5deg); }
             to { opacity: 1; transform: scale(1) rotate(0deg); }
         }
 
@@ -513,7 +647,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 3px 0 var(--block-coral-dark);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 3px 0 var(--block-coral-dark);
             transition: transform 0.16s var(--ease-spring), box-shadow 0.14s ease, background-color 0.2s ease;
             z-index: 10;
         }
@@ -521,7 +655,7 @@
         .btn-delete-img:hover { transform: scale(1.14); }
         .btn-delete-img:active { transform: translateY(2px) scale(0.95); box-shadow: none; }
 
-        /* Tactile 3D Puzzle Buttons */
+        /* Tactile 3D Modular Buttons */
         .btn { 
             width: 100%; 
             padding: 14px 18px; 
@@ -535,7 +669,7 @@
             letter-spacing: 0.2px;
             cursor: pointer; 
             transition: transform 0.16s var(--ease-spring), box-shadow 0.16s var(--ease-smooth), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease; 
-            box-shadow: 0 5px 0 var(--block-indigo-dark), 0 10px 20px rgba(30, 58, 138, 0.18);
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.32), 0 6px 0 var(--block-indigo-dark), 0 12px 22px rgba(30, 58, 138, 0.18);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -543,56 +677,123 @@
         }
 
         .btn:hover:not(:disabled) { 
+            background: var(--block-indigo-light);
             transform: translateY(-2px); 
-            box-shadow: 0 7px 0 var(--block-indigo-dark), 0 14px 24px rgba(30, 58, 138, 0.24); 
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.38), 0 8px 0 var(--block-indigo-dark), 0 16px 26px rgba(30, 58, 138, 0.24); 
         }
         .btn:active:not(:disabled) { 
-            transform: translateY(4px) scale(0.99); 
-            box-shadow: 0 1px 0 var(--block-indigo-dark); 
+            transform: translateY(5px) scale(0.99); 
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 0 var(--block-indigo-dark); 
         }
         .btn:disabled { 
             background: #c8d1dc; 
             border-color: #9aa6b6;
             color: #566477;
             cursor: not-allowed; 
-            box-shadow: 0 4px 0 #9aa6b6; 
+            box-shadow: inset 0 2px 0 rgba(255,255,255,0.4), 0 4px 0 #9aa6b6; 
             transform: none; 
         }
 
         .btn-mint {
             background: var(--block-mint);
             border-color: var(--block-mint-dark);
-            box-shadow: 0 5px 0 var(--block-mint-dark), 0 10px 20px rgba(20, 105, 92, 0.18);
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.32), 0 6px 0 var(--block-mint-dark), 0 12px 22px rgba(20, 105, 92, 0.18);
         }
         .btn-mint:hover:not(:disabled) {
-            box-shadow: 0 7px 0 var(--block-mint-dark), 0 14px 24px rgba(20, 105, 92, 0.24);
+            background: var(--block-mint-light);
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.38), 0 8px 0 var(--block-mint-dark), 0 16px 26px rgba(20, 105, 92, 0.24);
         }
         .btn-mint:active:not(:disabled) {
-            box-shadow: 0 1px 0 var(--block-mint-dark);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 0 var(--block-mint-dark);
         }
 
         .btn-amber {
             background: var(--block-amber);
             border-color: var(--block-amber-dark);
-            box-shadow: 0 5px 0 var(--block-amber-dark), 0 10px 20px rgba(154, 95, 16, 0.18);
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.32), 0 6px 0 var(--block-amber-dark), 0 12px 22px rgba(154, 95, 16, 0.18);
         }
         .btn-amber:hover:not(:disabled) {
-            box-shadow: 0 7px 0 var(--block-amber-dark), 0 14px 24px rgba(154, 95, 16, 0.24);
+            background: var(--block-amber-light);
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.38), 0 8px 0 var(--block-amber-dark), 0 16px 26px rgba(154, 95, 16, 0.24);
         }
         .btn-amber:active:not(:disabled) {
-            box-shadow: 0 1px 0 var(--block-amber-dark);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 0 var(--block-amber-dark);
         }
 
         .btn-neutral {
             background: #52637a;
             border-color: #3b495c;
-            box-shadow: 0 5px 0 #3b495c;
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28), 0 6px 0 #3b495c;
         }
         .btn-neutral:hover:not(:disabled) {
-            box-shadow: 0 7px 0 #3b495c;
+            background: #61748e;
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.34), 0 8px 0 #3b495c;
         }
         .btn-neutral:active:not(:disabled) {
-            box-shadow: 0 1px 0 #3b495c;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 1px 0 #3b495c;
+        }
+
+        /* Summary Strip di Atas Tabel Daftar Barang */
+        .list-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .summary-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .summary-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 11px;
+            border-radius: 11px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 11.5px;
+            font-weight: 900;
+            border: 1.5px solid var(--tile-border);
+            background: var(--tile-sub);
+            color: var(--ink-primary);
+            box-shadow: 0 2px 0 var(--tile-shadow);
+        }
+
+        .summary-pill.urgent-pill {
+            background: var(--block-coral-soft);
+            color: var(--block-coral-dark);
+            border-color: #f0c0c9;
+            box-shadow: 0 2px 0 #e5a9b5;
+        }
+
+        .btn-clear-list {
+            padding: 6px 12px;
+            border-radius: 11px;
+            border: 2px solid #eab3be;
+            background: var(--block-coral-soft);
+            color: var(--block-coral-dark);
+            box-shadow: 0 3px 0 #e5a9b5;
+            font-family: 'Nunito', sans-serif;
+            font-size: 11.5px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: transform 0.15s var(--ease-spring), box-shadow 0.15s ease;
+        }
+
+        .btn-clear-list:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 0 #e5a9b5;
+        }
+
+        .btn-clear-list:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #e5a9b5;
         }
 
         /* Autocomplete Suggestions */
@@ -607,11 +808,11 @@
             display: none; 
             z-index: 999; 
             border-radius: 0 0 16px 16px; 
-            box-shadow: 0 6px 0 var(--tile-shadow), 0 14px 28px rgba(30, 58, 138, 0.12);
-            animation: dropdownReveal 0.2s var(--ease-smooth) both;
+            box-shadow: 0 7px 0 var(--tile-shadow), 0 14px 28px rgba(30, 58, 138, 0.14);
+            animation: dropdownSnap 0.2s var(--ease-smooth) both;
         }
 
-        @keyframes dropdownReveal {
+        @keyframes dropdownSnap {
             from { opacity: 0; transform: translateY(-6px) scaleY(0.96); transform-origin: top; }
             to { opacity: 1; transform: translateY(0) scaleY(1); transform-origin: top; }
         }
@@ -638,32 +839,32 @@
             transition: opacity 0.35s var(--ease-smooth), visibility 0.35s ease;
         }
 
-        .puzzle-loader-grid {
+        .block-loader-grid {
             display: grid;
-            grid-template-columns: repeat(2, 22px);
-            gap: 6px;
-            animation: puzzleSpin 1.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+            grid-template-columns: repeat(2, 24px);
+            gap: 8px;
+            animation: blockGridRotate 2s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
         }
-        .puzzle-loader-grid span {
-            width: 22px;
-            height: 22px;
-            border-radius: 6px;
+        .block-loader-grid span {
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
             display: block;
-            animation: blockBreathe 1.2s var(--ease-spring) infinite alternate;
+            animation: blockPulseTile 1.1s var(--ease-spring) infinite alternate;
         }
-        .puzzle-loader-grid span:nth-child(1) { background: var(--block-indigo); box-shadow: 0 3px 0 var(--block-indigo-dark); animation-delay: 0s; }
-        .puzzle-loader-grid span:nth-child(2) { background: var(--block-mint); box-shadow: 0 3px 0 var(--block-mint-dark); animation-delay: 0.12s; }
-        .puzzle-loader-grid span:nth-child(3) { background: var(--block-amber); box-shadow: 0 3px 0 var(--block-amber-dark); animation-delay: 0.24s; }
-        .puzzle-loader-grid span:nth-child(4) { background: var(--block-coral); box-shadow: 0 3px 0 var(--block-coral-dark); animation-delay: 0.36s; }
+        .block-loader-grid span:nth-child(1) { background: var(--block-indigo); box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 4px 0 var(--block-indigo-dark); animation-delay: 0s; }
+        .block-loader-grid span:nth-child(2) { background: var(--block-mint); box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 4px 0 var(--block-mint-dark); animation-delay: 0.12s; }
+        .block-loader-grid span:nth-child(3) { background: var(--block-amber); box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 4px 0 var(--block-amber-dark); animation-delay: 0.24s; }
+        .block-loader-grid span:nth-child(4) { background: var(--block-coral); box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 4px 0 var(--block-coral-dark); animation-delay: 0.36s; }
 
-        @keyframes blockBreathe {
+        @keyframes blockPulseTile {
             from { transform: scale(0.92); }
             to { transform: scale(1.06); }
         }
 
-        @keyframes puzzleSpin {
+        @keyframes blockGridRotate {
             0% { transform: rotate(0deg) scale(1); }
-            50% { transform: rotate(180deg) scale(1.08); }
+            50% { transform: rotate(180deg) scale(1.06); }
             100% { transform: rotate(360deg) scale(1); }
         }
 
@@ -682,10 +883,10 @@
         .table-responsive { 
             width: 100%; 
             overflow-x: auto; 
-            margin-top: 8px; 
+            margin-top: 6px; 
             border-radius: 18px; 
             border: 2px solid var(--tile-border); 
-            box-shadow: 0 4px 0 var(--tile-shadow);
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 5px 0 var(--tile-shadow);
             background: var(--tile-input); 
         }
         .table-responsive::-webkit-scrollbar { width: 7px; height: 7px; }
@@ -708,12 +909,8 @@
             top: 0;
             z-index: 2;
         }
-        tr { 
-            transition: background-color 0.18s ease, transform 0.18s var(--ease-smooth); 
-        }
-        tr.row-animate {
-            animation: rowSnapIn 0.32s var(--ease-smooth) both;
-        }
+        tr { transition: background-color 0.18s ease, transform 0.18s var(--ease-smooth); }
+        tr.row-animate { animation: rowSnapIn 0.32s var(--ease-smooth) both; }
         tr:hover { background: var(--tile-sub); }
 
         .nowrap-col { white-space: nowrap; }
@@ -742,8 +939,8 @@
             color: var(--ink-primary); 
             font-weight: 800; 
             border: 1.5px solid var(--tile-border); 
+            box-shadow: 0 2px 0 #d5dde8;
             display: inline-block; 
-            transition: transform 0.15s var(--ease-spring);
         }
         .urgency-badge { 
             padding: 4px 10px; 
@@ -755,10 +952,9 @@
             display: inline-block; 
             letter-spacing: 0.4px; 
             white-space: nowrap;
-            transition: transform 0.15s var(--ease-spring);
         }
-        .urgency-normal { background: var(--block-sky-soft); color: var(--block-sky-dark); border: 1.5px solid #b6daf2; }
-        .urgency-urgent { background: var(--block-coral-soft); color: var(--block-coral-dark); border: 1.5px solid #f0c0c9; }
+        .urgency-normal { background: var(--block-sky-soft); color: var(--block-sky-dark); border: 1.5px solid #b6daf2; box-shadow: 0 2px 0 #b6daf2; }
+        .urgency-urgent { background: var(--block-coral-soft); color: var(--block-coral-dark); border: 1.5px solid #f0c0c9; box-shadow: 0 2px 0 #f0c0c9; }
 
         .action-btns { display: flex; gap: 7px; justify-content: center; }
         .btn-action { 
@@ -773,8 +969,14 @@
         }
         .btn-action:hover { transform: translateY(-2px) scale(1.05); }
         .btn-action:active { transform: translateY(2px) scale(0.95); box-shadow: none !important; }
-        .btn-edit { background: var(--block-amber); box-shadow: 0 3px 0 var(--block-amber-dark); }
-        .btn-delete { background: var(--block-coral); box-shadow: 0 3px 0 var(--block-coral-dark); }
+        .btn-edit { background: var(--block-amber); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 0 var(--block-amber-dark); }
+        .btn-delete { background: var(--block-coral); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 0 var(--block-coral-dark); }
+
+        #refreshHistoryBtn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
 
         /* Pagination Bar (10 Item per Halaman) */
         .pagination-bar {
@@ -787,6 +989,7 @@
             padding: 10px 14px;
             background: var(--tile-sub);
             border: 2px solid var(--tile-border);
+            box-shadow: inset 0 1px 0 var(--tile-bevel), 0 3px 0 var(--tile-shadow);
             border-radius: 16px;
             font-family: 'Nunito', sans-serif;
             font-size: 12.5px;
@@ -807,6 +1010,7 @@
             border: 2px solid var(--tile-border);
             background: var(--tile-input);
             color: var(--ink-primary);
+            box-shadow: 0 2px 0 #c6d0de;
             font-family: 'Nunito', sans-serif;
             font-size: 12px;
             font-weight: 800;
@@ -824,7 +1028,7 @@
             background: var(--block-indigo);
             border-color: var(--block-indigo-dark);
             color: #ffffff;
-            box-shadow: 0 2px 0 var(--block-indigo-dark);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 3px 0 var(--block-indigo-dark);
         }
 
         .page-btn:disabled {
@@ -833,11 +1037,11 @@
             transform: none;
         }
 
-        /* Modal Overlay (Khusus Konfirmasi Hapus) */
+        /* Modal Overlay */
         .custom-modal-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 23, 42, 0.36);
+            background: rgba(15, 23, 42, 0.38);
             backdrop-filter: blur(6px);
             z-index: 10001;
             display: none;
@@ -855,7 +1059,7 @@
             padding: 28px 24px;
             border-radius: 26px;
             text-align: center;
-            box-shadow: 0 8px 0 var(--tile-shadow), 0 24px 48px rgba(15, 23, 42, 0.22);
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 8px 0 var(--tile-shadow), 0 24px 48px rgba(15, 23, 42, 0.22);
             transform: scale(0.88) translateY(14px);
             transition: transform 0.32s var(--ease-spring);
         }
@@ -876,9 +1080,9 @@
             to { transform: scale(1) rotate(0deg); opacity: 1; }
         }
 
-        .modal-icon.success { background: var(--block-mint-soft); color: var(--block-mint-dark); border: 1.5px solid #b2e2d8; box-shadow: 0 4px 0 #b2e2d8; }
-        .modal-icon.error { background: var(--block-coral-soft); color: var(--block-coral-dark); border: 1.5px solid #f0c0c9; box-shadow: 0 4px 0 #f0c0c9; }
-        .modal-icon.warning { background: var(--block-amber-soft); color: var(--block-amber-dark); border: 1.5px solid #f0d7a8; box-shadow: 0 4px 0 #f0d7a8; }
+        .modal-icon.success { background: var(--block-mint-soft); color: var(--block-mint-dark); border: 2px solid #b2e2d8; box-shadow: 0 4px 0 #b2e2d8; }
+        .modal-icon.error { background: var(--block-coral-soft); color: var(--block-coral-dark); border: 2px solid #f0c0c9; box-shadow: 0 4px 0 #f0c0c9; }
+        .modal-icon.warning { background: var(--block-amber-soft); color: var(--block-amber-dark); border: 2px solid #f0d7a8; box-shadow: 0 4px 0 #f0d7a8; }
         
         .modal-title { font-family: 'Nunito', sans-serif; font-size: 19px; font-weight: 900; color: var(--ink-primary); margin-bottom: 8px; }
         .modal-message { font-size: 13.5px; color: var(--ink-secondary); margin-bottom: 24px; line-height: 1.55; font-weight: 500; }
@@ -916,12 +1120,12 @@
             position: fixed; top: 14px; left: 14px; z-index: 9997;
             padding: 9px 14px; border-radius: 14px; background: var(--tile-surface);
             color: var(--ink-primary); border: 2px solid var(--tile-border);
-            box-shadow: 0 4px 0 var(--tile-shadow), 0 8px 18px rgba(30, 58, 138, 0.08); 
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 4px 0 var(--tile-shadow), 0 8px 18px rgba(30, 58, 138, 0.08); 
             font-family: 'Nunito', sans-serif;
             font-size: 12px; font-weight: 800;
             display: flex; align-items: center; gap: 8px; max-width: calc(100vw - 28px);
             transition: transform 0.22s var(--ease-spring), border-color 0.25s ease, box-shadow 0.25s var(--ease-smooth), color 0.25s ease;
-            animation: floatIn 0.45s var(--ease-spring) 0.1s both;
+            animation: blockRise 0.45s var(--ease-spring) 0.1s both;
         }
         .draft-status .dot { 
             width: 9px; height: 9px; border-radius: 3px; background: #94a3b8; flex-shrink: 0; 
@@ -950,6 +1154,7 @@
         @media (max-width: 520px) {
             body { padding: 58px 10px 86px; }
             .container { padding: 24px 16px; border-radius: 22px; }
+            .section-block, .puzzle-sub-panel { padding: 16px 14px; border-radius: 18px; }
             .top-controls { right: 12px; bottom: 12px; gap: 8px; }
             .control-btn { padding: 9px 12px; font-size: 12px; }
             .draft-status { max-width: calc(100vw - 20px); font-size: 11px; top: 10px; left: 10px; }
@@ -974,7 +1179,7 @@
 
     <!-- FLOATING CONTROLS -->
     <div class="top-controls">
-        <div id="pwaInstallBtn" class="control-btn" style="display: none; background: var(--block-mint); border-color: var(--block-mint-dark); box-shadow: 0 4px 0 var(--block-mint-dark); color: white;">
+        <div id="pwaInstallBtn" class="control-btn" style="display: none; background: var(--block-mint); border-color: var(--block-mint-dark); box-shadow: inset 0 2px 0 rgba(255,255,255,0.3), 0 4px 0 var(--block-mint-dark); color: white;">
             <span>📲</span> Install App
         </div>
         <div id="musicToggleBtn" class="control-btn">
@@ -985,14 +1190,14 @@
 
     <!-- Page Loader -->
     <div id="pageLoader">
-        <div class="puzzle-loader-grid" aria-hidden="true">
+        <div class="block-loader-grid" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
         </div>
         <p class="loader-text" id="loaderTitle">Memuat Sistem...</p>
         <p class="loader-subtext" id="loaderSubtext">Menghubungkan ke Database Master</p>
     </div>
 
-    <!-- Custom Modal Structure (Konfirmasi Hapus) -->
+    <!-- Custom Modal Structure -->
     <div id="customAlertModal" class="custom-modal-overlay">
         <div class="custom-modal">
             <div id="modalIcon" class="modal-icon">✔</div>
@@ -1000,19 +1205,38 @@
             <div id="modalMessage" class="modal-message">Pesan notifikasi di sini.</div>
             
             <div id="modalActions" style="display: flex; gap: 10px; justify-content: center;">
-                <button id="modalCancelBtn" class="modal-btn" style="background: #78889c; box-shadow: 0 4px 0 #5b697c; color: white; display: none;">Batal</button>
-                <button id="modalCloseBtn" class="modal-btn" style="background: var(--block-indigo); box-shadow: 0 4px 0 var(--block-indigo-dark); color: white;">Oke</button>
+                <button id="modalCancelBtn" class="modal-btn" style="background: #78889c; box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 0 #5b697c; color: white; display: none;">Batal</button>
+                <button id="modalCloseBtn" class="modal-btn" style="background: var(--block-indigo); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 0 var(--block-indigo-dark); color: white;">Oke</button>
             </div>
         </div>
     </div>
 
     <!-- Container Card -->
     <div class="container" id="mainContainer">
-        <div style="text-align: center;">
+        <div class="header-strip">
             <span class="badge-system">⚙️ Internal Engineering System</span>
+            <span class="badge-unit">🧱 Modul Pengadaan Sparepart</span>
         </div>
         <h2>SISTEM REQUEST PP ENGINEERING</h2>
         <div class="subtitle">Aplikasi Permintaan &amp; Riwayat PP Sparepart</div>
+
+        <!-- INDIKATOR KELENGKAPAN MODUL -->
+        <div class="progress-block-card" aria-label="Status kelengkapan formulir">
+            <div class="progress-top-row">
+                <span class="progress-label">Kelengkapan Blok Request</span>
+                <span class="progress-pct" id="completionPct">0%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-seg" data-stage="1"><div class="progress-seg-fill" id="segFill1"></div></div>
+                <div class="progress-seg" data-stage="2"><div class="progress-seg-fill" id="segFill2"></div></div>
+                <div class="progress-seg" data-stage="3"><div class="progress-seg-fill" id="segFill3"></div></div>
+            </div>
+            <div class="progress-caption-row">
+                <span class="stage-chip" id="stageChip1"><span class="stage-dot"></span>1. Identitas Pemohon</span>
+                <span class="stage-chip" id="stageChip2"><span class="stage-dot"></span>2. Detail &amp; Foto Item</span>
+                <span class="stage-chip" id="stageChip3"><span class="stage-dot"></span>3. Daftar Siap Kirim</span>
+            </div>
+        </div>
 
         <!-- TAB NAVIGATION -->
         <div class="tab-navigation">
@@ -1023,36 +1247,43 @@
         <!-- TAB 1: FORM INPUT -->
         <div id="formTab" class="tab-content active">
             <form id="prForm">
-                <!-- Data Identitas Pemohon -->
-                <div class="form-group">
-                    <label for="namaInput">Nama Karyawan<span class="required-asterisk">*</span></label>
-                    <input type="text" id="namaInput" name="nama" placeholder="Masukkan nama Anda..." required>
-                </div>
-                
-                <div class="form-row">
+                <!-- Blok 1: Data Identitas Pemohon -->
+                <div class="section-block">
+                    <div class="section-block-title">
+                        <span>👤 Blok 1 · Identitas Pemohon</span>
+                        <span style="font-size: 11px; color: var(--ink-secondary); text-transform: none; letter-spacing: 0;">Wajib diisi</span>
+                    </div>
                     <div class="form-group">
-                        <label for="grupSelect">Grup / Nonshift<span class="required-asterisk">*</span></label>
-                        <select id="grupSelect" name="grup" required>
-                            <option value="" disabled selected>-- Pilih Group Kerja --</option>
-                            <option value="Group A">Group A</option> 
-                            <option value="Group B">Group B</option> 
-                            <option value="Group C">Group C</option> 
-                            <option value="Group D">Group D</option> 
-                            <option value="Nonshift">Nonshift</option>
-                        </select>
+                        <label for="namaInput">Nama Karyawan<span class="required-asterisk">*</span></label>
+                        <input type="text" id="namaInput" name="nama" placeholder="Masukkan nama Anda..." required>
                     </div>
                     
-                    <div class="form-group">
-                        <label for="deptInput">Departemen</label>
-                        <input type="text" id="deptInput" name="departemen" value="Engineering" readonly>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="grupSelect">Grup / Nonshift<span class="required-asterisk">*</span></label>
+                            <select id="grupSelect" name="grup" required>
+                                <option value="" disabled selected>-- Pilih Group Kerja --</option>
+                                <option value="Group A">Group A</option> 
+                                <option value="Group B">Group B</option> 
+                                <option value="Group C">Group C</option> 
+                                <option value="Group D">Group D</option> 
+                                <option value="Nonshift">Nonshift</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="deptInput">Departemen</label>
+                            <input type="text" id="deptInput" name="departemen" value="Engineering" readonly>
+                        </div>
                     </div>
                 </div>
-                
-                <hr style="border: none; border-top: 2px dashed var(--tile-border); margin: 24px 0;">
 
-                <!-- AREA INPUT BARANG -->
+                <!-- Blok 2: AREA INPUT BARANG -->
                 <div class="puzzle-sub-panel" id="itemInputPanel">
-                    <strong style="font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 900; display:block; margin-bottom: 14px; color: var(--ink-primary);" id="inputAreaTitle">📍 Input Detail Barang:</strong>
+                    <div class="section-block-title" style="margin-bottom: 16px;">
+                        <span id="inputAreaTitle">📍 Blok 2 · Input Detail Barang</span>
+                        <span id="editModeBadge" style="display: none; background: var(--block-amber-soft); color: var(--block-amber-dark); border: 1.5px solid #e5c68c; padding: 2px 9px; border-radius: 8px; font-size: 11px; text-transform: none;">Mode Koreksi</span>
+                    </div>
                     
                     <div class="form-group">
                         <label for="barangInput">Nama Barang / Sparepart<span class="required-asterisk">*</span></label>
@@ -1110,9 +1341,12 @@
 
                     <!-- FOTO BARANG -->
                     <div class="form-group">
-                        <label>📸 Foto Barang (Wajib EXACT 3 Foto Berbeda)<span class="required-asterisk">*</span></label>
+                        <label>
+                            📸 Foto Barang (Wajib EXACT 3 Foto Berbeda)<span class="required-asterisk">*</span>
+                            <span class="photo-counter-pill" id="fotoBarangCount">0 / 3 Foto</span>
+                        </label>
                         <div class="upload-options-group">
-                            <div class="btn-upload-option" style="border-color: var(--block-indigo); color: var(--block-indigo-dark); background: var(--block-indigo-soft); box-shadow: 0 3px 0 #b8caf2;">
+                            <div class="btn-upload-option" style="border-color: var(--block-indigo); color: var(--block-indigo-dark); background: var(--block-indigo-soft); box-shadow: inset 0 2px 0 rgba(255,255,255,0.6), 0 4px 0 #b8caf2;">
                                 📷 Ambil Foto Kamera
                                 <input type="file" id="fotoBarangCam" accept="image/*" capture="environment" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
                             </div>
@@ -1126,9 +1360,12 @@
 
                     <!-- FOTO AREA PEMASANGAN -->
                     <div class="form-group">
-                        <label>📍 Foto Area Pemasangan (1 - 5 Foto, Boleh Sama Antarbarang)<span class="required-asterisk">*</span></label>
+                        <label>
+                            📍 Foto Area Pemasangan (1 - 5 Foto, Boleh Sama Antarbarang)<span class="required-asterisk">*</span>
+                            <span class="photo-counter-pill" id="fotoAreaCount">0 / 1-5 Foto</span>
+                        </label>
                         <div class="upload-options-group">
-                            <div class="btn-upload-option" style="border-color: var(--block-mint); color: var(--block-mint-dark); background: var(--block-mint-soft); box-shadow: 0 3px 0 #b2e2d8;">
+                            <div class="btn-upload-option" style="border-color: var(--block-mint); color: var(--block-mint-dark); background: var(--block-mint-soft); box-shadow: inset 0 2px 0 rgba(255,255,255,0.6), 0 4px 0 #b2e2d8;">
                                 📷 Ambil Foto Kamera
                                 <input type="file" id="fotoAreaCam" accept="image/*" capture="environment" style="position:absolute;inset:0;opacity:0;cursor:pointer;">
                             </div>
@@ -1146,9 +1383,21 @@
                     </div>
                 </div>
 
-                <!-- TABEL KERANJANG DAFTAR BARANG -->
-                <div class="form-group">
-                    <label>Daftar Permintaan Barang Saat Ini: <span id="itemCount" style="color: var(--block-indigo); font-weight:900;">(0/15)</span></label>
+                <!-- Blok 3: TABEL KERANJANG DAFTAR BARANG -->
+                <div class="section-block" style="padding-bottom: 16px;">
+                    <div class="section-block-title" style="margin-bottom: 10px;">
+                        <span>📦 Blok 3 · Daftar Permintaan Barang</span>
+                        <span id="itemCount" style="color: var(--block-indigo-dark); font-weight:900;">(0/15)</span>
+                    </div>
+
+                    <div class="list-toolbar">
+                        <div class="summary-pills">
+                            <span class="summary-pill" id="pillTotalQty">Total Qty: 0</span>
+                            <span class="summary-pill urgent-pill" id="pillUrgentCount" style="display: none;">🔴 Urgent: 0</span>
+                        </div>
+                        <button type="button" class="btn-clear-list" id="clearAllItemsBtn" style="display: none;">🗑️ Kosongkan Daftar</button>
+                    </div>
+
                     <div class="table-responsive">
                         <table id="barangTable">
                             <thead>
@@ -1177,7 +1426,7 @@
         <div id="historyTab" class="tab-content">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px;">
                 <input type="text" id="searchHistoryInput" placeholder="🔍 Cari nama / barang / mesin / grup / urgensi..." style="padding: 11px 14px; font-size: 13px;">
-                <button type="button" id="refreshHistoryBtn" onclick="loadHistoryData(true)" style="padding: 11px 16px; background: var(--block-sky); border: 2px solid var(--block-sky-dark); box-shadow: 0 4px 0 var(--block-sky-dark); color: white; border-radius: 14px; font-family: 'Nunito', sans-serif; font-weight: 800; cursor: pointer; white-space: nowrap; font-size: 12.5px; transition: transform 0.15s var(--ease-spring), box-shadow 0.15s var(--ease-smooth);">🔄 Refresh</button>
+                <button type="button" id="refreshHistoryBtn" onclick="loadHistoryData(true)" style="padding: 11px 16px; background: var(--block-sky); border: 2px solid var(--block-sky-dark); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 0 var(--block-sky-dark); color: white; border-radius: 14px; font-family: 'Nunito', sans-serif; font-weight: 800; cursor: pointer; white-space: nowrap; font-size: 12.5px; transition: transform 0.15s var(--ease-spring), box-shadow 0.15s var(--ease-smooth);">🔄 Refresh</button>
             </div>
             <div id="historySummaryBar" style="margin-bottom: 10px; font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 800; color: var(--ink-secondary); display: none;"></div>
 
@@ -1299,22 +1548,37 @@
         const fotoBarangCam = document.getElementById('fotoBarangCam');
         const fotoBarangGal = document.getElementById('fotoBarangGal');
         const previewFotoBarang = document.getElementById('previewFotoBarang');
+        const fotoBarangCount = document.getElementById('fotoBarangCount');
 
         const fotoAreaCam = document.getElementById('fotoAreaCam');
         const fotoAreaGal = document.getElementById('fotoAreaGal');
         const previewFotoArea = document.getElementById('previewFotoArea');
+        const fotoAreaCount = document.getElementById('fotoAreaCount');
         
         const suggestionsBox = document.getElementById('suggestions');
         const form = document.getElementById('prForm');
         const submitBtn = document.getElementById('submitBtn');
         const addBarangBtn = document.getElementById('addBarangBtn');
         const cancelEditBtn = document.getElementById('cancelEditBtn');
+        const clearAllItemsBtn = document.getElementById('clearAllItemsBtn');
         const inputAreaTitle = document.getElementById('inputAreaTitle');
+        const editModeBadge = document.getElementById('editModeBadge');
         const itemCount = document.getElementById('itemCount');
+        const pillTotalQty = document.getElementById('pillTotalQty');
+        const pillUrgentCount = document.getElementById('pillUrgentCount');
         const barangTableBody = document.querySelector('#barangTable tbody');
         const cartPaginationEl = document.getElementById('cartPagination');
         const historyPaginationEl = document.getElementById('historyPagination');
         const historySummaryBar = document.getElementById('historySummaryBar');
+        const refreshHistoryBtn = document.getElementById('refreshHistoryBtn');
+
+        const completionPct = document.getElementById('completionPct');
+        const segFill1 = document.getElementById('segFill1');
+        const segFill2 = document.getElementById('segFill2');
+        const segFill3 = document.getElementById('segFill3');
+        const stageChip1 = document.getElementById('stageChip1');
+        const stageChip2 = document.getElementById('stageChip2');
+        const stageChip3 = document.getElementById('stageChip3');
 
         const alertModal = document.getElementById('customAlertModal');
         const modalIcon = document.getElementById('modalIcon');
@@ -1344,6 +1608,7 @@
         let isDraftLoaded = false;
         let isSubmitting = false;
         let isMutatingItem = false;
+        let isLoadingHistory = false;
         let currentRequestId = null;
         let lastAnimatedRowIndex = -1;
         const DRAFT_DB = 'pr_engineering_drafts';
@@ -1363,13 +1628,17 @@
 
         jumlahInput.addEventListener('input', () => {
             const raw = jumlahInput.value.trim();
-            if (raw === '') return;
+            if (raw === '') {
+                updateProgressIndicator();
+                return;
+            }
             const num = Number(raw);
             if (!Number.isFinite(num) || num < 1) {
                 jumlahInput.value = '';
             } else if (!Number.isInteger(num)) {
                 jumlahInput.value = String(Math.floor(num));
             }
+            updateProgressIndicator();
         });
 
         function pulseEditPanel() {
@@ -1509,6 +1778,50 @@
             return links.map((url, i) =>
                 `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color: ${colorVar}; font-weight:800; text-decoration:none;">[${escapeHtml(prefixLabel)} ${i + 1}]</a>`
             ).join('');
+        }
+
+        /* UPDATE INDIKATOR KELENGKAPAN MODUL & COUNTER FOTO */
+        function updatePhotoCounters() {
+            const bCount = currentFotoBarang.length;
+            const aCount = currentFotoArea.length;
+
+            if (fotoBarangCount) {
+                fotoBarangCount.textContent = `${bCount} / 3 Foto`;
+                fotoBarangCount.classList.toggle('valid', bCount === 3);
+            }
+
+            if (fotoAreaCount) {
+                fotoAreaCount.textContent = `${aCount} / 1-5 Foto`;
+                fotoAreaCount.classList.toggle('valid', aCount >= 1 && aCount <= 5);
+            }
+        }
+
+        function updateProgressIndicator() {
+            const step1Done = namaInput.value.trim() !== '' && grupSelect.value !== '';
+            const qtyVal = parseInt(jumlahInput.value, 10);
+            const step2Done = (
+                barangInput.value.trim() !== '' &&
+                !isNaN(qtyVal) && qtyVal >= 1 &&
+                mesinInput.value.trim() !== '' &&
+                keteranganInput.value.trim() !== '' &&
+                currentFotoBarang.length === 3 &&
+                currentFotoArea.length >= 1 && currentFotoArea.length <= 5
+            );
+            const step3Done = listBarangRequest.length > 0;
+
+            let totalScore = 0;
+            if (step1Done) totalScore += 34;
+            if (step2Done) totalScore += 33;
+            if (step3Done) totalScore += 33;
+
+            if (completionPct) completionPct.textContent = `${totalScore}%`;
+            if (segFill1) segFill1.style.width = step1Done ? '100%' : '0%';
+            if (segFill2) segFill2.style.width = step2Done ? '100%' : '0%';
+            if (segFill3) segFill3.style.width = step3Done ? '100%' : '0%';
+
+            if (stageChip1) stageChip1.classList.toggle('done', step1Done);
+            if (stageChip2) stageChip2.classList.toggle('done', step2Done);
+            if (stageChip3) stageChip3.classList.toggle('done', step3Done);
         }
 
         /* CUSTOM TOAST NOTIFICATION */
@@ -1785,6 +2098,8 @@
                         currentFotoArea = [...currentFotoArea, ...newConverted];
                         renderPreviews(currentFotoArea, previewFotoArea, 'area');
                     }
+                    updatePhotoCounters();
+                    updateProgressIndicator();
                     saveDraft();
                 }
 
@@ -1863,10 +2178,14 @@
                 if (type === 'barang' && index >= 0 && index < currentFotoBarang.length) {
                     currentFotoBarang.splice(index, 1);
                     renderPreviews(currentFotoBarang, previewFotoBarang, 'barang');
+                    updatePhotoCounters();
+                    updateProgressIndicator();
                     saveDraft();
                 } else if (type === 'area' && index >= 0 && index < currentFotoArea.length) {
                     currentFotoArea.splice(index, 1);
                     renderPreviews(currentFotoArea, previewFotoArea, 'area');
+                    updatePhotoCounters();
+                    updateProgressIndicator();
                     saveDraft();
                 }
             } finally {
@@ -1883,14 +2202,16 @@
                 addBarangBtn.classList.remove('btn-mint');
                 addBarangBtn.classList.add('btn-amber');
                 cancelEditBtn.style.display = 'inline-flex';
-                inputAreaTitle.textContent = `✏️ Edit Barang #${editingIndex + 1}:`;
+                inputAreaTitle.textContent = `✏️ Blok 2 · Edit Barang #${editingIndex + 1}`;
+                if (editModeBadge) editModeBadge.style.display = 'inline-block';
             } else {
                 editingIndex = -1;
                 addBarangBtn.textContent = '➕ Tambah ke Daftar';
                 addBarangBtn.classList.remove('btn-amber');
                 addBarangBtn.classList.add('btn-mint');
                 cancelEditBtn.style.display = 'none';
-                inputAreaTitle.textContent = '📍 Input Detail Barang:';
+                inputAreaTitle.textContent = '📍 Blok 2 · Input Detail Barang';
+                if (editModeBadge) editModeBadge.style.display = 'none';
             }
         }
 
@@ -1975,7 +2296,9 @@
                 } catch (e) { localStorage.removeItem('pr_form_draft'); }
             }
             if (!draft) {
+                updatePhotoCounters();
                 renderTable();
+                updateProgressIndicator();
                 isDraftLoaded = true;
                 setDraftStatus('ready', 'Draft siap');
                 return;
@@ -2018,14 +2341,22 @@
                 console.warn('Draft tidak dapat dipulihkan:', e);
                 setDraftStatus('ready', 'Draft siap');
             } finally {
+                updatePhotoCounters();
                 renderTable();
+                updateProgressIndicator();
                 isDraftLoaded = true;
             }
         }
 
-        [namaInput, grupSelect, deptInput, barangInput, kodeInput, jumlahInput, satuanSelect, urgensiSelect, keteranganInput, mesinInput].forEach(el => {
-            el.addEventListener('input', saveDraft);
-            el.addEventListener('change', saveDraft);
+        [namaInput, grupSelect, deptInput, barangInput, kodeInput, satuanSelect, urgensiSelect, keteranganInput, mesinInput].forEach(el => {
+            el.addEventListener('input', () => {
+                updateProgressIndicator();
+                saveDraft();
+            });
+            el.addEventListener('change', () => {
+                updateProgressIndicator();
+                saveDraft();
+            });
         });
 
         function showFormView() {
@@ -2036,8 +2367,12 @@
         }
 
         function loadBarang() {
-            fetch(`${scriptURL}?action=getBarang`)
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 25000);
+
+            fetch(`${scriptURL}?action=getBarang`, { signal: controller.signal })
                 .then(res => {
+                    clearTimeout(timeoutId);
                     if (!res.ok) throw new Error(`HTTP ${res.status}`);
                     return res.json();
                 })
@@ -2050,8 +2385,10 @@
                     showFormView();
                 })
                 .catch(error => {
+                    clearTimeout(timeoutId);
                     console.warn("Gagal memuat database master:", error);
                     showFormView();
+                    showToast('warning', 'Mode Input Manual', 'Database master barang belum termuat. Anda tetap dapat mengisi barang secara manual.');
                 });
         }
 
@@ -2162,7 +2499,14 @@
         }
 
         window.loadHistoryData = function(vibrate = true) {
+            if (isLoadingHistory) return;
+            isLoadingHistory = true;
             if (vibrate) triggerVibration(15);
+            if (refreshHistoryBtn) {
+                refreshHistoryBtn.disabled = true;
+                refreshHistoryBtn.textContent = '⏳ Memuat...';
+            }
+
             const historyBody = document.getElementById('historyTableBody');
             historyBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--ink-secondary); font-weight: 600;">🔄 Mengambil seluruh riwayat dari server...</td></tr>';
 
@@ -2183,6 +2527,13 @@
                     historySummaryBar.style.display = 'none';
                     historyPaginationEl.style.display = 'none';
                     historyBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 24px; color: var(--block-coral-dark); font-weight: 700;">❌ Gagal memuat data riwayat. Periksa koneksi internet/Apps Script Anda.</td></tr>';
+                })
+                .finally(() => {
+                    isLoadingHistory = false;
+                    if (refreshHistoryBtn) {
+                        refreshHistoryBtn.disabled = false;
+                        refreshHistoryBtn.textContent = '🔄 Refresh';
+                    }
                 });
         };
 
@@ -2303,6 +2654,7 @@
                         kodeInput.value = item.kode;
                         kodeInput.readOnly = true;
                         suggestionsBox.style.display = 'none';
+                        updateProgressIndicator();
                         saveDraft();
                         jumlahInput.focus();
                     });
@@ -2325,6 +2677,7 @@
                 kodeInput.readOnly = false;
                 kodeInput.focus();
                 suggestionsBox.style.display = 'none';
+                updateProgressIndicator();
                 saveDraft();
             });
 
@@ -2355,6 +2708,8 @@
             
             editingIndex = -1;
             syncEditModeUI();
+            updatePhotoCounters();
+            updateProgressIndicator();
         }
 
         addBarangBtn.addEventListener('click', () => {
@@ -2430,9 +2785,47 @@
             showToast('info', 'Edit Dibatalkan', 'Kembali ke mode tambah barang.');
         });
 
+        if (clearAllItemsBtn) {
+            clearAllItemsBtn.addEventListener('click', () => {
+                if (isMutatingItem || listBarangRequest.length === 0) return;
+                showAlert(
+                    'warning',
+                    'Kosongkan Seluruh Daftar?',
+                    `Hapus semua <strong>${listBarangRequest.length} barang</strong> yang sudah masuk ke daftar request ini?`,
+                    'Kosongkan',
+                    true,
+                    'Batal',
+                    () => {
+                        listBarangRequest = [];
+                        resetItemForm();
+                        renderTable();
+                        saveDraft();
+                        showToast('info', 'Daftar Dikosongkan', 'Seluruh item pada daftar request telah dihapus.');
+                    }
+                );
+            });
+        }
+
+        function updateListSummaryPills() {
+            const totalItems = listBarangRequest.length;
+            const totalQty = listBarangRequest.reduce((acc, it) => acc + (parseInt(it.jumlah, 10) || 0), 0);
+            const urgentTotal = listBarangRequest.filter(it => it.urgensi === 'Urgent').length;
+
+            if (pillTotalQty) pillTotalQty.textContent = `Total Qty: ${totalQty}`;
+            if (pillUrgentCount) {
+                pillUrgentCount.textContent = `🔴 Urgent: ${urgentTotal}`;
+                pillUrgentCount.style.display = urgentTotal > 0 ? 'inline-flex' : 'none';
+            }
+            if (clearAllItemsBtn) {
+                clearAllItemsBtn.style.display = totalItems > 0 ? 'inline-flex' : 'none';
+            }
+        }
+
         function renderTable() {
             barangTableBody.innerHTML = '';
             itemCount.textContent = `(${listBarangRequest.length}/${MAX_ITEMS})`;
+            updateListSummaryPills();
+            updateProgressIndicator();
             
             if (listBarangRequest.length === 0) {
                 cartCurrentPage = 1;
@@ -2501,6 +2894,8 @@
 
                 editingIndex = index;
                 syncEditModeUI();
+                updatePhotoCounters();
+                updateProgressIndicator();
                 pulseEditPanel();
                 saveDraft();
                 itemInputPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2591,7 +2986,7 @@
             }
 
             if (listBarangRequest.length === 0) {
-                showAlert('warning', 'Daftar Kosong', 'Daftar permintaan barang masih kosong! Tambahkan minimal 1 barang ke dalam tabel belanja.');
+                showAlert('warning', 'Daftar Kosong', 'Daftar permintaan barang masih kosong! Tambahkan minimal 1 barang ke dalam daftar terlebih dahulu.');
                 return;
             }
 
