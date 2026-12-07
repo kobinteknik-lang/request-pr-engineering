@@ -64,7 +64,7 @@
 
             --sub-panel-bg: linear-gradient(180deg, #f3f6fa 0%, #e7edf5 100%);
             --sub-panel-edit-bg: linear-gradient(180deg, #fefaf0 0%, #faeed8 100%);
-            --loader-bg: rgba(219, 234, 254, 0.92);
+            --loader-bg: rgba(219, 234, 254, 0.94);
 
             --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
             --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -117,7 +117,7 @@
 
             --sub-panel-bg: linear-gradient(180deg, #172236 0%, #131c2e 100%);
             --sub-panel-edit-bg: linear-gradient(180deg, #2b2214 0%, #211a10 100%);
-            --loader-bg: rgba(11, 18, 32, 0.92);
+            --loader-bg: rgba(11, 18, 32, 0.94);
         }
 
         * { 
@@ -990,7 +990,7 @@
         .suggestion-name { font-weight: 800; font-size: 13px; color: var(--ink-primary); }
         .suggestion-code { font-size: 11px; color: var(--ink-secondary); margin-top: 2px; font-weight: 600; }
 
-        /* Loader Overlay */
+        /* Loader Overlay & Progress Bar */
         #pageLoader {
             position: fixed; 
             top: 0; left: 0; width: 100%; height: 100%; 
@@ -998,6 +998,7 @@
             backdrop-filter: blur(10px);
             z-index: 9999; 
             display: flex; justify-content: center; align-items: center; flex-direction: column;
+            padding: 20px;
             transition: opacity 0.35s var(--ease-smooth), visibility 0.35s ease;
         }
 
@@ -1038,8 +1039,78 @@
             animation: spin 0.75s linear infinite;
         }
 
-        .loader-text { margin-top: 20px; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 17px; color: var(--ink-primary); }
-        .loader-subtext { margin-top: 4px; font-size: 13px; color: var(--ink-secondary); font-weight: 600; }
+        .loader-text { margin-top: 20px; font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 17px; color: var(--ink-primary); text-align: center; }
+        .loader-subtext { margin-top: 4px; font-size: 13px; color: var(--ink-secondary); font-weight: 600; text-align: center; }
+
+        .loader-progress-box {
+            display: none;
+            width: min(360px, 100%);
+            margin-top: 16px;
+            background: var(--tile-surface);
+            border: 2px solid var(--tile-border);
+            box-shadow: inset 0 2px 0 var(--tile-bevel), 0 5px 0 var(--tile-shadow);
+            border-radius: 18px;
+            padding: 14px 16px;
+        }
+        .loader-progress-box.active {
+            display: block;
+            animation: boardSnap 0.25s var(--ease-smooth) both;
+        }
+        .loader-progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 12px;
+            font-weight: 900;
+        }
+        .loader-stage-label {
+            color: var(--ink-secondary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .loader-pct-badge {
+            background: var(--block-indigo-soft);
+            color: var(--block-indigo);
+            border: 1.5px solid var(--block-indigo-border);
+            padding: 2px 9px;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        .loader-pct-badge.done {
+            background: var(--block-mint-soft);
+            color: var(--block-mint);
+            border-color: var(--block-mint-border);
+        }
+        .loader-pct-badge.error {
+            background: var(--block-coral-soft);
+            color: var(--block-coral);
+            border-color: var(--block-coral-border);
+        }
+        .loader-bar-track {
+            width: 100%;
+            height: 13px;
+            border-radius: 8px;
+            background: var(--tile-sub);
+            border: 1.5px solid var(--tile-border);
+            overflow: hidden;
+        }
+        .loader-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 6px;
+            background: linear-gradient(90deg, var(--block-indigo), var(--block-mint));
+            transition: width 0.28s var(--ease-smooth), background 0.25s ease;
+        }
+        .loader-bar-fill.done {
+            background: var(--block-mint);
+        }
+        .loader-bar-fill.error {
+            background: var(--block-coral);
+        }
 
         /* History Filter Chips */
         .history-filter-bar {
@@ -1425,13 +1496,23 @@
         </button>
     </div>
 
-    <!-- Page Loader -->
+    <!-- Page Loader (Dipakai untuk Awal & Progress Kirim 0-100%) -->
     <div id="pageLoader">
         <div class="block-loader-grid" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
         </div>
         <p class="loader-text" id="loaderTitle">Memuat Sistem...</p>
         <p class="loader-subtext" id="loaderSubtext">Menghubungkan ke Database Master</p>
+
+        <div class="loader-progress-box" id="loaderProgressBox" aria-live="polite">
+            <div class="loader-progress-header">
+                <span class="loader-stage-label" id="loaderStageText">Menyiapkan data...</span>
+                <span class="loader-pct-badge" id="loaderPctText">0%</span>
+            </div>
+            <div class="loader-bar-track">
+                <div class="loader-bar-fill" id="loaderBarFill"></div>
+            </div>
+        </div>
     </div>
 
     <!-- Custom Modal Structure -->
@@ -1803,6 +1884,13 @@
         const themeStatusText = document.getElementById('themeStatusText');
 
         const loader = document.getElementById('pageLoader');
+        const loaderTitle = document.getElementById('loaderTitle');
+        const loaderSubtext = document.getElementById('loaderSubtext');
+        const loaderProgressBox = document.getElementById('loaderProgressBox');
+        const loaderStageText = document.getElementById('loaderStageText');
+        const loaderPctText = document.getElementById('loaderPctText');
+        const loaderBarFill = document.getElementById('loaderBarFill');
+
         const itemInputPanel = document.getElementById('itemInputPanel');
         const identitySectionBlock = document.getElementById('identitySectionBlock');
         const fotoBarangGroup = document.getElementById('fotoBarangGroup');
@@ -1876,6 +1964,98 @@
 
         // URL Google Apps Script
         const scriptURL = "https://script.google.com/macros/s/AKfycbwCmHgPxWEUP8iPvT3x5gEql8NUz16WkmxpdhNLWT7GcdSCMOvL2OOe0_G7YIoTFUDPTw/exec";
+
+        /* LOADER PROGRESS 0-100% CONTROLLER */
+        let uploadProgressInterval = null;
+        let currentUploadPct = 0;
+
+        function setLoaderProgress(pct, stageText, mode = 'normal') {
+            const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+            currentUploadPct = clamped;
+            if (loaderPctText) {
+                loaderPctText.textContent = `${clamped}%`;
+                loaderPctText.classList.remove('done', 'error');
+                if (mode === 'done') loaderPctText.classList.add('done');
+                else if (mode === 'error') loaderPctText.classList.add('error');
+            }
+            if (loaderBarFill) {
+                loaderBarFill.style.width = `${clamped}%`;
+                loaderBarFill.classList.remove('done', 'error');
+                if (mode === 'done') loaderBarFill.classList.add('done');
+                else if (mode === 'error') loaderBarFill.classList.add('error');
+            }
+            if (loaderStageText && stageText) {
+                loaderStageText.textContent = stageText;
+            }
+        }
+
+        function showUploadLoader(totalItems, totalPhotos) {
+            clearInterval(uploadProgressInterval);
+            if (loaderTitle) loaderTitle.textContent = 'Mengirim Request PR...';
+            if (loaderSubtext) loaderSubtext.textContent = `${totalItems} item barang • ${totalPhotos} foto lampiran`;
+            if (loaderProgressBox) loaderProgressBox.classList.add('active');
+            setLoaderProgress(0, 'Menyiapkan data & foto...', 'normal');
+
+            if (loader) {
+                loader.style.display = 'flex';
+                requestAnimationFrame(() => {
+                    loader.style.opacity = '1';
+                });
+            }
+
+            // Estimasi durasi naik 15% -> 88% berdasarkan jumlah item & foto
+            const estimatedMs = Math.max(4000, Math.min(35000, (totalItems * 1400) + (totalPhotos * 950)));
+            const startTime = Date.now();
+
+            setTimeout(() => {
+                if (isSubmitting && currentUploadPct < 15) {
+                    setLoaderProgress(15, 'Mengunggah foto ke Google Drive...', 'normal');
+                }
+            }, 220);
+
+            uploadProgressInterval = setInterval(() => {
+                if (!isSubmitting) return;
+                const elapsed = Date.now() - startTime;
+                const ratio = Math.min(1, elapsed / estimatedMs);
+                // Kurva melambat halus mendekati 88%
+                const eased = 15 + (73 * (1 - Math.pow(1 - ratio, 1.7)));
+                const nextPct = Math.max(currentUploadPct, Math.min(88, eased));
+
+                let stageMsg = 'Mengunggah foto ke Google Drive...';
+                if (nextPct >= 65) {
+                    stageMsg = 'Menulis data ke Google Sheets...';
+                } else if (nextPct >= 30) {
+                    stageMsg = 'Memproses lampiran & antrean server...';
+                }
+                setLoaderProgress(nextPct, stageMsg, 'normal');
+            }, 220);
+        }
+
+        function finishUploadLoader(isSuccess, messageText) {
+            clearInterval(uploadProgressInterval);
+            uploadProgressInterval = null;
+            if (isSuccess) {
+                setLoaderProgress(100, messageText || 'Selesai — 100% tersimpan!', 'done');
+                if (loaderTitle) loaderTitle.textContent = 'Pengiriman Selesai!';
+                if (loaderSubtext) loaderSubtext.textContent = 'Menyinkronkan data riwayat...';
+            } else {
+                setLoaderProgress(currentUploadPct || 10, messageText || 'Pengiriman gagal', 'error');
+                if (loaderTitle) loaderTitle.textContent = 'Pengiriman Tertunda';
+                if (loaderSubtext) loaderSubtext.textContent = 'Draft Anda tetap aman di perangkat ini';
+            }
+        }
+
+        function hideLoaderOverlay(delayMs = 0) {
+            setTimeout(() => {
+                if (!loader) return;
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    if (loaderProgressBox) loaderProgressBox.classList.remove('active');
+                    setLoaderProgress(0, 'Menyiapkan data...', 'normal');
+                }, 320);
+            }, delayMs);
+        }
 
         /* DARK / LIGHT MODE TOGGLE */
         function applyTheme(isDark) {
@@ -2826,10 +3006,7 @@
         });
 
         function showFormView() {
-            if (loader) {
-                loader.style.opacity = "0";
-                setTimeout(() => { loader.style.display = "none"; }, 350);
-            }
+            hideLoaderOverlay(0);
         }
 
         function loadBarang() {
@@ -3610,16 +3787,14 @@
             });
         }
 
-        /* SUBMIT REQUEST PR */
+        /* SUBMIT REQUEST PR DENGAN LOADER PROGRESS 0-100% */
         submitBtn.addEventListener('click', async function () {
             if (isSubmitting || isProcessingBatch) return;
 
             clearValidationHighlights();
 
-            // 1. Validasi identitas pemohon secara eksplisit dengan notifikasi jelas
             if (!validateIdentityFields()) return;
 
-            // 2. Cek apakah masih ada input barang di Blok 2 yang belum masuk ke tabel
             if (hasPendingItemInput()) {
                 const title = editingIndex >= 0 ? 'Perubahan Barang Belum Disimpan' : 'Barang Belum Ditambahkan';
                 const btnLabel = editingIndex >= 0 ? '💾 Simpan Perubahan' : '➕ Tambah ke Daftar';
@@ -3630,7 +3805,6 @@
                 return;
             }
 
-            // 3. Cek daftar barang tidak boleh kosong
             if (listBarangRequest.length === 0) {
                 setSubmitNote('Belum ada barang di Blok 3. Tambahkan minimal 1 barang.', 'error');
                 showToast('warning', 'Daftar Kosong', 'Daftar permintaan barang masih kosong! Tambahkan minimal 1 barang ke dalam daftar terlebih dahulu.');
@@ -3642,10 +3816,16 @@
             clearTimeout(historySyncTimer);
             triggerVibration(30);
             setFormLockedForSubmit(true);
-            
+
+            const totalPhotosToSend = listBarangRequest.reduce(
+                (acc, it) => acc + ((it.fotoBarang && it.fotoBarang.length) || 0) + ((it.fotoArea && it.fotoArea.length) || 0),
+                0
+            );
+
             submitBtn.innerHTML = '<div class="spinner" style="display: inline-block;"></div> Mengirim Data...';
             setDraftStatus('saving', 'Mengirim request ke server…');
             setSubmitNote(`Mengirim ${listBarangRequest.length} item ke Google Sheets & Drive (ID: ${currentRequestId || 'baru'})...`, 'normal');
+            showUploadLoader(listBarangRequest.length, totalPhotosToSend);
 
             if (!currentRequestId) currentRequestId = generateRequestId();
 
@@ -3667,6 +3847,8 @@
             const timeoutId = setTimeout(() => controller.abort(), 150000);
 
             try {
+                setLoaderProgress(Math.max(currentUploadPct, 18), 'Mengirim paket data ke server...', 'normal');
+
                 const response = await fetch(scriptURL, {
                     method: 'POST',
                     mode: 'cors',
@@ -3677,6 +3859,7 @@
                 });
 
                 clearTimeout(timeoutId);
+                setLoaderProgress(Math.max(currentUploadPct, 92), 'Menunggu konfirmasi Google Sheets...', 'normal');
 
                 if (!response.ok) {
                     throw new Error(`Server merespons status HTTP ${response.status}. Periksa deployment Web App Google Apps Script.`);
@@ -3701,6 +3884,8 @@
                     throw new Error((result && result.message) || "Server gagal menyimpan data.");
                 }
 
+                finishUploadLoader(true, 'Selesai — 100% tersimpan!');
+
                 const savedNama = namaInput.value.trim();
                 const savedGrup = grupSelect.value;
                 const sentCount = listBarangRequest.length;
@@ -3716,16 +3901,19 @@
                 deptInput.value = "Engineering"; 
                 renderTable();
 
-                setSubmitNote(`✔ Request ${sentCount} item berhasil dikirim & disimpan.`, 'success');
+                setSubmitNote(`✔ Request ${sentCount} item berhasil dikirim & disimpan (100%).`, 'success');
                 showToast('success', 'Request PR Terkirim', `${sentCount} item sparepart atas nama ${savedNama} telah tersimpan.`);
 
-                showModalDialog(
-                    'success',
-                    'Request PR Terkirim! ✔',
-                    `Sebanyak <strong>${sentCount} item sparepart</strong> atas nama <strong>${escapeHtml(savedNama)}</strong> (${escapeHtml(savedGrup)}) telah berhasil tersimpan di Google Drive &amp; Sheet.`
-                );
+                hideLoaderOverlay(450);
 
-                // Segarkan riwayat sekarang dan ulangi sekali lagi setelah 2,5 detik agar baris baru terambil sempurna
+                setTimeout(() => {
+                    showModalDialog(
+                        'success',
+                        'Request PR Terkirim! ✔',
+                        `Sebanyak <strong>${sentCount} item sparepart</strong> atas nama <strong>${escapeHtml(savedNama)}</strong> (${escapeHtml(savedGrup)}) telah berhasil tersimpan di Google Drive &amp; Sheet.`
+                    );
+                }, 520);
+
                 loadHistoryData(false);
                 historySyncTimer = setTimeout(() => {
                     loadHistoryData(false);
@@ -3734,12 +3922,19 @@
             } catch (error) {
                 clearTimeout(timeoutId);
                 console.error("SUBMIT ERROR:", error);
+                finishUploadLoader(false, 'Gagal mengirim request');
+                hideLoaderOverlay(550);
+
                 const msg = error.name === 'AbortError' 
                     ? 'Waktu koneksi habis (lebih dari 2,5 menit). Cek tab <strong>Riwayat Request</strong> terlebih dahulu untuk memastikan data belum masuk sebelum mencoba mengirim ulang.'
                     : (error.message || 'Terjadi masalah teknis saat mengirim data.');
                 setSubmitNote('Gagal mengirim request. Draft Anda tetap aman di perangkat ini.', 'error');
-                showModalDialog('error', 'Gagal Mengirim Request', msg, 'Tutup');
+                setTimeout(() => {
+                    showModalDialog('error', 'Gagal Mengirim Request', msg, 'Tutup');
+                }, 600);
             } finally {
+                clearInterval(uploadProgressInterval);
+                uploadProgressInterval = null;
                 setFormLockedForSubmit(false);
                 renderTable();
                 submitBtn.textContent = "🚀 Kirim Request PR";
